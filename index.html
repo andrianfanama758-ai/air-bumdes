@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pencatatan Air Bersih 3 Wilayah - BUMDes</title>
+  <style>
+    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { margin: 0; background: #f0f4f8; color: #1e293b; }
+    header { background: #0284c7; color: white; padding: 15px 20px; text-align: center; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+    header h1 { margin: 0; font-size: 1.25rem; }
+    header p { margin: 4px 0 0; font-size: 0.85rem; opacity: 0.9; }
+    .tabs { display: flex; background: #e2e8f0; border-bottom: 2px solid #cbd5e1; }
+    .tab-btn { flex: 1; padding: 12px; border: none; background: none; font-weight: bold; cursor: pointer; font-size: 0.9rem; color: #475569; }
+    .tab-btn.active { background: white; color: #0284c7; border-bottom: 3px solid #0284c7; }
+    .container { max-width: 960px; margin: 18px auto; padding: 0 12px; }
+    .card { background: white; padding: 18px; border-radius: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.06); margin-bottom: 20px; }
+    .hidden { display: none !important; }
+    .form-group { margin-bottom: 12px; }
+    label { display: block; font-weight: 600; margin-bottom: 4px; font-size: 0.88rem; }
+    input, select { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 1rem; }
+    input:focus, select:focus { outline: none; border-color: #0284c7; }
+    input[readonly] { background: #f1f5f9; color: #475569; font-weight: 600; }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .row .form-group { flex: 1; min-width: 140px; }
+    button.btn-primary { width: 100%; padding: 12px; background: #0284c7; color: white; border: none; border-radius: 6px; font-size: 1rem; font-weight: bold; cursor: pointer; }
+    button.btn-primary:hover { background: #0369a1; }
+    button.btn-success { padding: 9px 14px; background: #16a34a; color: white; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; }
+    button.btn-warning { padding: 9px 14px; background: #d97706; color: white; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; }
+    button.btn-danger { padding: 5px 9px; background: #dc2626; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 0.78rem; }
+    .summary-box { background: #e0f2fe; padding: 12px; border-radius: 6px; margin-bottom: 14px; border-left: 4px solid #0284c7; }
+    .summary-box p { margin: 4px 0; font-size: 0.92rem; }
+    .wilayah-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .wilayah-card { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px; font-size: 0.85rem; }
+    .wilayah-card h4 { margin: 0 0 6px 0; color: #0284c7; font-size: 0.92rem; }
+    .wilayah-card p { margin: 3px 0; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.83rem; }
+    th, td { border: 1px solid #cbd5e1; padding: 8px; text-align: left; }
+    th { background: #f8fafc; color: #334155; }
+    .table-responsive { overflow-x: auto; }
+    .badge { padding: 4px 8px; border-radius: 12px; font-size: 0.75rem; font-weight: bold; cursor: pointer; display: inline-block; }
+    .badge-lunas { background: #dcfce7; color: #166534; }
+    .badge-belum { background: #fee2e2; color: #991b1b; }
+    .badge-wilayah { background: #e0e7ff; color: #3730a3; padding: 3px 7px; border-radius: 6px; font-size: 0.75rem; font-weight: bold; }
+    .status-conn { font-size: 0.78rem; padding: 4px 10px; border-radius: 12px; display: inline-block; margin-top: 6px; font-weight: bold; }
+    .online { background: #dcfce7; color: #166534; }
+    .offline { background: #fee2e2; color: #991b1b; }
+    .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.6); display: flex; align-items: center; justify-content: center; z-index: 999; padding: 15px; }
+    .modal-box { background: white; padding: 22px; border-radius: 10px; max-width: 360px; width: 100%; box-shadow: 0 10px 25px rgba(0,0,0,0.2); text-align: center; }
+    .modal-box h3 { margin-top: 0; color: #0284c7; }
+    .modal-actions { display: flex; gap: 10px; margin-top: 15px; }
+    .modal-actions button { flex: 1; padding: 10px; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>💧 PENCATATAN AIR BERSIH BUMDES</h1>
+  <p>Sistem Pencatatan 3 Wilayah Real-Time Lapangan & Kantor</p>
+  <div id="connStatus" class="status-conn offline">Menghubungkan ke Server Kantor...</div>
+</header>
+
+<div class="tabs">
+  <button class="tab-btn active" id="btn-petugas" onclick="pilihTab('petugas')">📱 Input Petugas</button>
+  <button class="tab-btn" id="btn-kantor" onclick="pilihTab('kantor')">🔒 Data Kantor</button>
+  <button class="tab-btn" id="btn-tarif" onclick="pilihTab('tarif')">🔒 Wilayah, Tarif & Sandi</button>
+</div>
+
+<!-- MODAL LOGIN KANTOR -->
+<div id="modalLogin" class="modal-overlay hidden">
+  <div class="modal-box">
+    <h3>🔐 Akses Khusus Kantor</h3>
+    <p style="font-size:0.85rem; color:#64748b; margin-bottom:15px;">Masukkan password admin kantor untuk membuka menu ini.</p>
+    <input type="password" id="inputPassword" placeholder="Masukkan password..." onkeydown="if(event.key==='Enter') cekPassword()">
+    <div class="modal-actions">
+      <button style="background:#e2e8f0; color:#334155;" onclick="tutupModal()">Batal</button>
+      <button style="background:#0284c7; color:white;" onclick="cekPassword()">Masuk</button>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+  <!-- TAB 1: FORM INPUT PETUGAS -->
+  <div id="tab-petugas" class="card">
+    <h3 style="margin-top:0;">Catat Meteran Pelanggan</h3>
+    
+    <div class="row">
+      <div class="form-group">
+        <label>Pilih Wilayah Tugas</label>
+        <select id="pilihWilayah" onchange="updatePetugasOtomatis()">
+          <option value="Wilayah 1">Wilayah 1</option>
+          <option value="Wilayah 2">Wilayah 2</option>
+          <option value="Wilayah 3">Wilayah 3</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Petugas Wilayah</label>
+        <input type="text" id="namaPetugas" readonly>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="form-group">
+        <label>Bulan Tagihan</label>
+        <input type="month" id="bulanTagihan">
+      </div>
+      <div class="form-group">
+        <label>No. Pelanggan / ID</label>
+        <input type="text" id="idPelanggan" placeholder="Contoh: W1-001">
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="form-group">
+        <label>Nama Pelanggan</label>
+        <input type="text" id="namaPelanggan" placeholder="Nama Kepala Keluarga">
+      </div>
+      <div class="form-group">
+        <label>Alamat / RT-RW</label>
+        <input type="text" id="alamatPelanggan" placeholder="Contoh: RT 01 / RW 02">
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="form-group">
+        <label>Meter Awal (m³)</label>
+        <input type="number" id="meterAwal" value="0" oninput="hitungTagihan()">
+      </div>
+      <div class="form-group">
+        <label>Meter Akhir (m³)</label>
+        <input type="number" id="meterAkhir" value="0" oninput="hitungTagihan()">
+      </div>
+    </div>
+
+    <div class="summary-box">
+      <p>Pemakaian Air: <strong id="tampilPemakaian">0 m³</strong></p>
+      <p>Tarif: <strong id="tampilTarif">Rp 2.500</strong>/m³ + Beban Tetap: <strong id="tampilBeban">Rp 5.000</strong></p>
+      <p style="font-size:1.1rem; color:#0369a1;">Total Tagihan: <strong id="tampilTotal">Rp 5.000</strong></p>
+    </div>
+
+    <div class="form-group">
+      <label>Status Pembayaran</label>
+      <select id="statusBayar">
+        <option value="Belum Lunas">Belum Lunas (Bayar di Kantor/Nanti)</option>
+        <option value="Lunas">Lunas (Dibayar Tunai ke Petugas)</option>
+      </select>
+    </div>
+
+    <button class="btn-primary" onclick="kirimData()">📤 Kirim Data ke Kantor</button>
+  </div>
+
+  <!-- TAB 2: DASHBOARD KANTOR -->
+  <div id="tab-kantor" class="card hidden">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+      <h3 style="margin:0;">Laporan Masuk Real-Time (3 Wilayah)</h3>
+      <div style="display:flex; gap:8px;">
+        <button class="btn-success" onclick="exportCSV()">📥 Download Excel (CSV)</button>
+        <button class="btn-warning" onclick="kunciKantor()">🔒 Kunci</button>
+      </div>
+    </div>
+
+    <div class="row" style="margin-top:12px;">
+      <div class="form-group">
+        <label>Filter Bulan</label>
+        <input type="month" id="filterBulan" onchange="renderTabel()">
+      </div>
+      <div class="form-group">
+        <label>Filter Wilayah</label>
+        <select id="filterWilayah" onchange="renderTabel()">
+          <option value="SEMUA">Semua Wilayah (Gabungan)</option>
+          <option value="Wilayah 1">Wilayah 1</option>
+          <option value="Wilayah 2">Wilayah 2</option>
+          <option value="Wilayah 3">Wilayah 3</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Cari Nama / ID</label>
+        <input type="text" id="cariPelanggan" placeholder="Ketik nama atau ID..." onkeyup="renderTabel()">
+      </div>
+    </div>
+
+    <!-- REKAP PER WILAYAH -->
+    <div class="wilayah-grid" id="rekapWilayahGrid"></div>
+
+    <div class="summary-box">
+      <p>Total Pelanggan (Sesuai Filter): <strong id="totPelanggan">0</strong> | Total Air: <strong id="totAir">0 m³</strong></p>
+      <p>Total Tagihan: <strong id="totUang">Rp 0</strong> | Sudah Lunas: <strong id="totLunas">Rp 0</strong></p>
+    </div>
+
+    <div class="table-responsive">
+      <table>
+        <thead>
+          <tr>
+            <th>Waktu</th>
+            <th>Wilayah & Petugas</th>
+            <th>Bulan</th>
+            <th>ID & Nama</th>
+            <th>Meter</th>
+            <th>Pakai</th>
+            <th>Tagihan</th>
+            <th>Status</th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="tabelData">
+          <tr><td colspan="9" style="text-align:center;">Memuat data dari server...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- TAB 3: PENGATURAN WILAYAH, TARIF & PASSWORD -->
+  <div id="tab-tarif" class="card hidden">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <h3 style="margin-top:0;">🗺️ Pengaturan 3 Wilayah & Petugas</h3>
+      <button class="btn-warning" onclick="kunciKantor()">🔒 Kunci</button>
+    </div>
+    <p style="font-size:0.85rem; color:#64748b;">Atur nama wilayah (misal nama dusun/blok) dan petugas penanggung jawabnya.</p>
+    
+    <div class="row">
+      <div class="form-group">
+        <label>Nama Wilayah 1</label>
+        <input type="text" id="namaW1" value="Wilayah 1">
+      </div>
+      <div class="form-group">
+        <label>Petugas Wilayah 1</label>
+        <input type="text" id="petugasW1" value="Petugas 1">
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="form-group">
+        <label>Nama Wilayah 2</label>
+        <input type="text" id="namaW2" value="Wilayah 2">
+      </div>
+      <div class="form-group">
+        <label>Petugas Wilayah 2</label>
+        <input type="text" id="petugasW2" value="Petugas 2">
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="form-group">
+        <label>Nama Wilayah 3</label>
+        <input type="text" id="namaW3" value="Wilayah 3">
+      </div>
+      <div class="form-group">
+        <label>Petugas Wilayah 3</label>
+        <input type="text" id="petugasW3" value="Petugas 3">
+      </div>
+    </div>
+
+    <hr style="margin:20px 0; border:0; border-top:1px solid #cbd5e1;">
+
+    <h3 style="margin-top:0;">💰 Pengaturan Tarif Air BUMDes</h3>
+    <div class="row">
+      <div class="form-group">
+        <label>Tarif per m³ (Rp)</label>
+        <input type="number" id="setTarif" value="2500">
+      </div>
+      <div class="form-group">
+        <label>Biaya Beban / Abodemen (Rp)</label>
+        <input type="number" id="setBeban" value="5000">
+      </div>
+    </div>
+    <button class="btn-primary" onclick="simpanPengaturanServer()">💾 Simpan Wilayah & Tarif</button>
+
+    <hr style="margin:24px 0; border:0; border-top:1px solid #cbd5e1;">
+
+    <h3 style="margin-top:0;">🔑 Ganti Password Akses Kantor</h3>
+    <div class="form-group">
+      <label>Password Baru Kantor</label>
+      <input type="text" id="passwordBaru" placeholder="Masukkan password baru...">
+    </div>
+    <button class="btn-primary" style="background:#334155;" onclick="gantiPasswordServer()">🔄 Simpan Password Baru</button>
+  </div>
+</div>
+
+<!-- Firebase SDK -->
+<script src="https://gstatic.com"></script>
+<script src="https://gstatic.com"></script>
+<!-- Pastikan 2 baris SDK Firebase di bawah ini menggantikan 2 baris gstatic.com di akhir Bagian 6 -->
+<script src="https://gstatic.com"></script>
+<script src="https://gstatic.com"></script>
+
+<script>
+  // =========================================================================
+  // TEMPEL URL FIREBASE REALTIME DATABASE ANDA DI BAWAH INI:
+  const FIREBASE_DATABASE_URL = "https://bumdes-majujaya-cibeber-default-rtdb.asia-southeast1.firebasedatabase.app";
+  // =========================================================================
+
+  let db = null;
+  let semuaData = [];
+  let tarifPerM3 = 2500;
+  let biayaBeban = 5000;
+  let passwordKantor = "admin123";
+  let kantorTerbuka = false;
+  let tabTujuan = "";
+
+  // Data default 3 wilayah & 3 petugas
+  let dataWilayah = {
+    "Wilayah 1": { label: "Wilayah 1", petugas: "Petugas 1" },
+    "Wilayah 2": { label: "Wilayah 2", petugas: "Petugas 2" },
+    "Wilayah 3": { label: "Wilayah 3", petugas: "Petugas 3" }
+  };
+
+  const now = new Date();
+  const bulanIni = now.toISOString().slice(0, 7);
+  document.getElementById('bulanTagihan').value = bulanIni;
+  document.getElementById('filterBulan').value = bulanIni;
+
+  window.onload = function() {
+    // Ingat pilihan wilayah terakhir di HP petugas
+    const savedWilayah = localStorage.getItem('bumdes_wilayah_aktif');
+    if (savedWilayah && dataWilayah[savedWilayah]) {
+      document.getElementById('pilihWilayah').value = savedWilayah;
+    }
+    terapkanLabelWilayah();
+
+    if (FIREBASE_DATABASE_URL.includes("GANTI-DENGAN-URL")) {
+      document.getElementById('connStatus').innerText = "⚠️ URL Firebase belum diisi di dalam kode HTML";
+      return;
+    }
+
+    try {
+      firebase.initializeApp({ databaseURL: FIREBASE_DATABASE_URL });
+      db = firebase.database();
+
+      db.ref(".info/connected").on("value", (snap) => {
+        const statusEl = document.getElementById('connStatus');
+        if (snap.val() === true) {
+          statusEl.innerText = "🟢 Terhubung ke Kantor (Online)";
+          statusEl.className = "status-conn online";
+        } else {
+          statusEl.innerText = "🔴 Koneksi Terputus";
+          statusEl.className = "status-conn offline";
+        }
+      });
+      // Sinkronisasi pengaturan wilayah, tarif & password dari server
+      db.ref('pengaturan_air').on('value', (snap) => {
+        if (snap.exists()) {
+          const cfg = snap.val();
+          tarifPerM3 = parseInt(cfg.tarif) || 2500;
+          biayaBeban = parseInt(cfg.beban) || 5000;
+          if (cfg.password) passwordKantor = cfg.password;
+
+          if (cfg.wilayah) {
+            dataWilayah = cfg.wilayah;
+            document.getElementById('namaW1').value = dataWilayah["Wilayah 1"].label;
+            document.getElementById('petugasW1').value = dataWilayah["Wilayah 1"].petugas;
+            document.getElementById('namaW2').value = dataWilayah["Wilayah 2"].label;
+            document.getElementById('petugasW2').value = dataWilayah["Wilayah 2"].petugas;
+            document.getElementById('namaW3').value = dataWilayah["Wilayah 3"].label;
+            document.getElementById('petugasW3').value = dataWilayah["Wilayah 3"].petugas;
+          }
+
+          document.getElementById('setTarif').value = tarifPerM3;
+          document.getElementById('setBeban').value = biayaBeban;
+          terapkanLabelWilayah();
+          hitungTagihan();
+          renderTabel();
+        }
+      });
+
+      // Sinkronisasi data pencatatan real-time
+      db.ref('pencatatan_air').on('value', (snapshot) => {
+        semuaData = [];
+        snapshot.forEach((child) => {
+          semuaData.push({ key: child.key, ...child.val() });
+        });
+        semuaData.reverse();
+        renderTabel();
+      });
+
+    } catch (e) {
+      alert("Gagal menghubungkan ke Firebase: " + e.message);
+    }
+  };
+
+  function terapkanLabelWilayah() {
+    const selInput = document.getElementById('pilihWilayah');
+    const valInput = selInput.value;
+    selInput.options[0].text = dataWilayah["Wilayah 1"].label;
+    selInput.options[1].text = dataWilayah["Wilayah 2"].label;
+    selInput.options[2].text = dataWilayah["Wilayah 3"].label;
+    selInput.value = valInput;
+
+    const selFilter = document.getElementById('filterWilayah');
+    const valFilter = selFilter.value;
+    selFilter.options[1].text = dataWilayah["Wilayah 1"].label + " (" + dataWilayah["Wilayah 1"].petugas + ")";
+    selFilter.options[2].text = dataWilayah["Wilayah 2"].label + " (" + dataWilayah["Wilayah 2"].petugas + ")";
+    selFilter.options[3].text = dataWilayah["Wilayah 3"].label + " (" + dataWilayah["Wilayah 3"].petugas + ")";
+    selFilter.value = valFilter;
+
+    updatePetugasOtomatis();
+  }
+
+  function updatePetugasOtomatis() {
+    const kodeWilayah = document.getElementById('pilihWilayah').value;
+    localStorage.setItem('bumdes_wilayah_aktif', kodeWilayah);
+    document.getElementById('namaPetugas').value = dataWilayah[kodeWilayah].petugas;
+  }
+
+  function pilihTab(nama) {
+    if (nama === 'petugas') {
+      tampilkanTab('petugas');
+      return;
+    }
+    if (kantorTerbuka) {
+      tampilkanTab(nama);
+    } else {
+      tabTujuan = nama;
+      document.getElementById('inputPassword').value = "";
+      document.getElementById('modalLogin').classList.remove('hidden');
+      setTimeout(() => document.getElementById('inputPassword').focus(), 100);
+    }
+  }
+
+  function tutupModal() {
+    document.getElementById('modalLogin').classList.add('hidden');
+  }
+
+  function cekPassword() {
+    const input = document.getElementById('inputPassword').value;
+    if (input === passwordKantor) {
+      kantorTerbuka = true;
+      document.getElementById('btn-kantor').innerText = "💻 Data Kantor";
+      document.getElementById('btn-tarif').innerText = "⚙️ Wilayah, Tarif & Sandi";
+      tutupModal();
+      tampilkanTab(tabTujuan);
+    } else {
+      alert("❌ Password salah!");
+      document.getElementById('inputPassword').value = "";
+      document.getElementById('inputPassword').focus();
+    }
+  }
+  function kunciKantor() {
+    kantorTerbuka = false;
+    document.getElementById('btn-kantor').innerText = "🔒 Data Kantor";
+    document.getElementById('btn-tarif').innerText = "🔒 Wilayah, Tarif & Sandi";
+    tampilkanTab('petugas');
+  }
+
+  function tampilkanTab(nama) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-petugas').classList.add('hidden');
+    document.getElementById('tab-kantor').classList.add('hidden');
+    document.getElementById('tab-tarif').classList.add('hidden');
+
+    document.getElementById('btn-' + nama).classList.add('active');
+    document.getElementById('tab-' + nama).classList.remove('hidden');
+  }
+
+  function simpanPengaturanServer() {
+    if (!db) return alert("Server belum terhubung!");
+    const tarifBaru = parseInt(document.getElementById('setTarif').value) || 0;
+    const bebanBaru = parseInt(document.getElementById('setBeban').value) || 0;
+
+    const wilayahBaru = {
+      "Wilayah 1": {
+        label: document.getElementById('namaW1').value.trim() || "Wilayah 1",
+        petugas: document.getElementById('petugasW1').value.trim() || "Petugas 1"
+      },
+      "Wilayah 2": {
+        label: document.getElementById('namaW2').value.trim() || "Wilayah 2",
+        petugas: document.getElementById('petugasW2').value.trim() || "Petugas 2"
+      },
+      "Wilayah 3": {
+        label: document.getElementById('namaW3').value.trim() || "Wilayah 3",
+        petugas: document.getElementById('petugasW3').value.trim() || "Petugas 3"
+      }
+    };
+
+    db.ref('pengaturan_air').update({
+      tarif: tarifBaru,
+      beban: bebanBaru,
+      wilayah: wilayahBaru
+    }).then(() => {
+      alert("✅ Pengaturan 3 wilayah, petugas & tarif berhasil disimpan!");
+    });
+  }
+
+  function gantiPasswordServer() {
+    if (!db) return alert("Server belum terhubung!");
+    const passBaru = document.getElementById('passwordBaru').value.trim();
+    if (passBaru.length < 4) {
+      alert("Password baru minimal 4 karakter!");
+      return;
+    }
+    db.ref('pengaturan_air').update({
+      password: passBaru
+    }).then(() => {
+      passwordKantor = passBaru;
+      document.getElementById('passwordBaru').value = "";
+      alert("✅ Password kantor berhasil diubah!");
+    });
+  }
+
+  function hitungTagihan() {
+    const awal = parseFloat(document.getElementById('meterAwal').value) || 0;
+    const akhir = parseFloat(document.getElementById('meterAkhir').value) || 0;
+    const pakai = Math.max(0, akhir - awal);
+    const total = (pakai * tarifPerM3) + biayaBeban;
+
+    document.getElementById('tampilPemakaian').innerText = pakai + " m³";
+    document.getElementById('tampilTarif').innerText = "Rp " + tarifPerM3.toLocaleString('id-ID');
+    document.getElementById('tampilBeban').innerText = "Rp " + biayaBeban.toLocaleString('id-ID');
+    document.getElementById('tampilTotal').innerText = "Rp " + total.toLocaleString('id-ID');
+
+    return { pakai, total };
+  }
+
+  function kirimData() {
+    if (!db) return alert("Server belum terhubung!");
+
+    const kodeWilayah = document.getElementById('pilihWilayah').value;
+    const namaWilayah = dataWilayah[kodeWilayah].label;
+    const petugas = document.getElementById('namaPetugas').value.trim();
+    const bulan = document.getElementById('bulanTagihan').value;
+    const idPel = document.getElementById('idPelanggan').value.trim();
+    const namaPel = document.getElementById('namaPelanggan').value.trim();
+    const alamat = document.getElementById('alamatPelanggan').value.trim();
+    const awal = parseFloat(document.getElementById('meterAwal').value) || 0;
+    const akhir = parseFloat(document.getElementById('meterAkhir').value) || 0;
+    const status = document.getElementById('statusBayar').value;
+
+    if (!idPel || !namaPel) {
+      alert("ID Pelanggan dan Nama Pelanggan wajib diisi!");
+      return;
+    }
+    if (akhir < awal) {
+      alert("Meter Akhir tidak boleh lebih kecil dari Meter Awal!");
+      return;
+    }
+
+    const { pakai, total } = hitungTagihan();
+    const waktu = new Date().toLocaleString('id-ID');
+
+    db.ref('pencatatan_air').push({
+      waktu, kodeWilayah, namaWilayah, bulan, petugas, idPel, namaPel, alamat, awal, akhir, pakai, total, status
+    }).then(() => {
+      alert(`✅ Data ${namaWilayah} berhasil dikirim ke kantor!`);
+      document.getElementById('idPelanggan').value = "";
+      document.getElementById('namaPelanggan').value = "";
+      document.getElementById('alamatPelanggan').value = "";
+      document.getElementById('meterAwal').value = "0";
+      document.getElementById('meterAkhir').value = "0";
+      hitungTagihan();
+    }).catch((err) => {
+      alert("Gagal mengirim: " + err.message);
+    });
+  }
+  function renderTabel() {
+    const tbody = document.getElementById('tabelData');
+    const filterBulan = document.getElementById('filterBulan').value;
+    const filterWil = document.getElementById('filterWilayah').value;
+    const keyword = document.getElementById('cariPelanggan').value.toLowerCase();
+
+    // Hitung ringkasan per wilayah untuk bulan terpilih
+    const dataBulanIni = semuaData.filter(item => !filterBulan || item.bulan === filterBulan);
+    const rekapGrid = document.getElementById('rekapWilayahGrid');
+    rekapGrid.innerHTML = "";
+
+    ["Wilayah 1", "Wilayah 2", "Wilayah 3"].forEach(kode => {
+      const listW = dataBulanIni.filter(d => (d.kodeWilayah || "Wilayah 1") === kode);
+      const jmlPel = listW.length;
+      const jmlAir = listW.reduce((sum, d) => sum + d.pakai, 0);
+      const jmlRp = listW.reduce((sum, d) => sum + d.total, 0);
+      const jmlLunas = listW.filter(d => d.status === "Lunas").reduce((sum, d) => sum + d.total, 0);
+
+      rekapGrid.innerHTML += `
+        <div class="wilayah-card">
+          <h4>${dataWilayah[kode].label}</h4>
+          <p>Petugas: <strong>${dataWilayah[kode].petugas}</strong></p>
+          <p>Tercatat: <strong>${jmlPel}</strong> pelanggan (${jmlAir} m³)</p>
+          <p>Tagihan: <strong>Rp ${jmlRp.toLocaleString('id-ID')}</strong></p>
+          <p style="color:#166534;">Setoran Lunas: <strong>Rp ${jmlLunas.toLocaleString('id-ID')}</strong></p>
+        </div>
+      `;
+    });
+
+    // Filter tabel utama
+    const filtered = dataBulanIni.filter(item => {
+      const kodeItem = item.kodeWilayah || "Wilayah 1";
+      const cocokWil = filterWil === "SEMUA" || kodeItem === filterWil;
+      const cocokNama = !keyword || item.namaPel.toLowerCase().includes(keyword) || item.idPel.toLowerCase().includes(keyword);
+      return cocokWil && cocokNama;
+    });
+
+    let totAir = 0, totUang = 0, totLunas = 0;
+    tbody.innerHTML = "";
+
+    if (filtered.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="9" style="text-align:center;">Belum ada data pada filter ini.</td></tr>`;
+    } else {
+      filtered.forEach(item => {
+        totAir += item.pakai;
+        totUang += item.total;
+        if (item.status === "Lunas") totLunas += item.total;
+
+        const kodeItem = item.kodeWilayah || "Wilayah 1";
+        const labelWil = dataWilayah[kodeItem] ? dataWilayah[kodeItem].label : (item.namaWilayah || kodeItem);
+        const badgeClass = item.status === "Lunas" ? "badge-lunas" : "badge-belum";
+
+        tbody.innerHTML += `
+          <tr>
+            <td>${item.waktu}</td>
+            <td><span class="badge-wilayah">${labelWil}</span><br><small>Petugas: ${item.petugas}</small></td>
+            <td>${item.bulan}</td>
+            <td><strong>${item.idPel}</strong> - ${item.namaPel}<br><small>${item.alamat || '-'}</small></td>
+            <td>${item.awal} &rarr; ${item.akhir}</td>
+            <td><strong>${item.pakai} m³</strong></td>
+            <td>Rp ${item.total.toLocaleString('id-ID')}</td>
+            <td>
+              <span class="badge ${badgeClass}" onclick="ubahStatus('${item.key}', '${item.status}')" title="Klik untuk ubah status">
+                ${item.status}
+              </span>
+            </td>
+            <td><button class="btn-danger" onclick="hapusData('${item.key}')">Hapus</button></td>
+          </tr>
+        `;
+      });
+    }
+
+    document.getElementById('totPelanggan').innerText = filtered.length;
+    document.getElementById('totAir').innerText = totAir + " m³";
+    document.getElementById('totUang').innerText = "Rp " + totUang.toLocaleString('id-ID');
+    document.getElementById('totLunas').innerText = "Rp " + totLunas.toLocaleString('id-ID');
+  }
+
+  function ubahStatus(key, statusSekarang) {
+    const statusBaru = statusSekarang === "Lunas" ? "Belum Lunas" : "Lunas";
+    if (confirm(`Ubah status pembayaran menjadi "${statusBaru}"?`)) {
+      db.ref('pencatatan_air/' + key).update({ status: statusBaru });
+    }
+  }
+
+  function hapusData(key) {
+    if (confirm("Yakin ingin menghapus catatan ini?")) {
+      db.ref('pencatatan_air/' + key).remove();
+    }
+  }
+
+  function exportCSV() {
+    if (semuaData.length === 0) return alert("Belum ada data untuk diunduh.");
+    let csv = "Waktu,Wilayah,Petugas,Bulan,ID Pelanggan,Nama Pelanggan,Alamat,Meter Awal,Meter Akhir,Pemakaian (m3),Total Tagihan,Status\n";
+    semuaData.forEach(d => {
+      const wil = d.namaWilayah || d.kodeWilayah || "Wilayah 1";
+      csv += `"${d.waktu}","${wil}","${d.petugas}","${d.bulan}","${d.idPel}","${d.namaPel}","${d.alamat || ''}",${d.awal},${d.akhir},${d.pakai},${d.total},"${d.status}"\n`;
+    });
+
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = `Laporan_Air_3Wilayah_BUMDes_${new Date().toISOString().slice(0,10)}.csv`;
+    link.click();
+  }
+</script>
+
+</body>
+</html>
