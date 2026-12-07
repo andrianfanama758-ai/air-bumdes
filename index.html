@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pencatatan Air Bersih 3 Wilayah - BUMDes</title>
+  <title>Pencatatan Air Bersih 3 Wilayah - BUMDes Maju Jaya</title>
   <style>
     * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
     body { margin: 0; background: #f0f4f8; color: #1e293b; }
@@ -26,9 +26,11 @@
     button.btn-primary { width: 100%; padding: 12px; background: #0284c7; color: white; border: none; border-radius: 6px; font-size: 1rem; font-weight: bold; cursor: pointer; }
     button.btn-primary:hover { background: #0369a1; }
     button.btn-success { padding: 9px 14px; background: #16a34a; color: white; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; }
+    button.btn-print { padding: 9px 14px; background: #4f46e5; color: white; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; }
     button.btn-warning { padding: 9px 14px; background: #d97706; color: white; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; }
-    button.btn-sm-edit { padding: 5px 9px; background: #0284c7; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 0.78rem; font-weight: bold; }
-    button.btn-danger { padding: 5px 9px; background: #dc2626; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 0.78rem; }
+    button.btn-sm-edit { padding: 5px 8px; background: #0284c7; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 0.76rem; font-weight: bold; margin: 2px 0; }
+    button.btn-sm-kuitansi { padding: 5px 8px; background: #16a34a; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 0.76rem; font-weight: bold; margin: 2px 0; }
+    button.btn-danger { padding: 5px 8px; background: #dc2626; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 0.76rem; margin: 2px 0; }
     .summary-box { background: #e0f2fe; padding: 12px; border-radius: 6px; margin-bottom: 14px; border-left: 4px solid #0284c7; }
     .summary-box p { margin: 4px 0; font-size: 0.92rem; }
     .wilayah-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-bottom: 14px; }
@@ -46,18 +48,41 @@
     .status-conn { font-size: 0.78rem; padding: 4px 10px; border-radius: 12px; display: inline-block; margin-top: 6px; font-weight: bold; }
     .online { background: #dcfce7; color: #166534; }
     .offline { background: #fee2e2; color: #991b1b; }
-    .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.6); display: flex; align-items: center; justify-content: center; z-index: 999; padding: 15px; }
-    .modal-box { background: white; padding: 22px; border-radius: 10px; max-width: 360px; width: 100%; box-shadow: 0 10px 25px rgba(0,0,0,0.2); text-align: center; }
+    .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.65); display: flex; align-items: center; justify-content: center; z-index: 999; padding: 15px; overflow-y: auto; }
+    .modal-box { background: white; padding: 22px; border-radius: 10px; max-width: 380px; width: 100%; box-shadow: 0 10px 25px rgba(0,0,0,0.25); text-align: center; }
+    .modal-box.kuitansi-box { max-width: 480px; text-align: left; border: 2px solid #0f172a; }
+
     .modal-box h3 { margin-top: 0; color: #0284c7; }
     .modal-actions { display: flex; gap: 10px; margin-top: 15px; }
     .modal-actions button { flex: 1; padding: 10px; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; }
+    .kuitansi-kop { text-align: center; border-bottom: 2px double #0f172a; padding-bottom: 8px; margin-bottom: 12px; }
+    .kuitansi-kop h4 { margin: 0; font-size: 1rem; text-transform: uppercase; color: #0f172a; }
+    .kuitansi-kop p { margin: 2px 0 0; font-size: 0.78rem; color: #334155; }
+    .kuitansi-table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 0.85rem; }
+    .kuitansi-table td { border: none; padding: 4px 2px; vertical-align: top; }
+    .kuitansi-total { background: #f1f5f9; border: 1px dashed #0f172a; padding: 8px 10px; font-weight: bold; font-size: 1rem; display: flex; justify-content: space-between; margin-top: 8px; }
+    .print-header { display: none; }
+    @media print {
+      body { background: white; }
+      header, .tabs, .no-print, .col-aksi { display: none !important; }
+      .container { max-width: 100%; margin: 0; padding: 0; }
+      .card { box-shadow: none; padding: 0; margin: 0; }
+      .print-header { display: block; text-align: center; border-bottom: 2px solid #000; padding-bottom: 10px; margin-bottom: 15px; }
+      .print-header h2 { margin: 0; font-size: 1.15rem; text-transform: uppercase; }
+      .print-header p { margin: 4px 0 0; font-size: 0.85rem; }
+      th, td { border: 1px solid #000; padding: 6px; font-size: 0.78rem; }
+      .wilayah-grid { grid-template-columns: repeat(3, 1fr); }
+      body.mode-kuitansi .container { display: none !important; }
+      body.mode-kuitansi #modalKuitansi { position: static; background: none; padding: 0; display: block !important; }
+      body.mode-kuitansi .kuitansi-box { box-shadow: none; max-width: 100%; border: 2px solid #000; }
+    }
   </style>
 </head>
 <body>
 
 <header>
-  <h1>💧 PENCATATAN AIR BERSIH BUMDES</h1>
-  <p>Sistem Pencatatan 3 Wilayah Real-Time Lapangan & Kantor</p>
+  <h1>💧 PENCATATAN AIR BERSIH BUMDES MAJU JAYA</h1>
+  <p>Unit Usaha Pengelolaan Air Bersih - Desa Cibeber, Kec. Kiarapedes</p>
   <div id="connStatus" class="status-conn offline">Menghubungkan ke Server Kantor...</div>
 </header>
 
@@ -66,7 +91,6 @@
   <button class="tab-btn" id="btn-kantor" onclick="pilihTab('kantor')">🔒 Data Kantor</button>
   <button class="tab-btn" id="btn-tarif" onclick="pilihTab('tarif')">🔒 Wilayah, Tarif & Sandi</button>
 </div>
-
 <!-- MODAL LOGIN KANTOR -->
 <div id="modalLogin" class="modal-overlay hidden">
   <div class="modal-box">
@@ -76,6 +100,37 @@
     <div class="modal-actions">
       <button style="background:#e2e8f0; color:#334155;" onclick="tutupModal()">Batal</button>
       <button style="background:#0284c7; color:white;" onclick="cekPassword()">Masuk</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL KUITANSI RESMI KONSUMEN -->
+<div id="modalKuitansi" class="modal-overlay hidden">
+  <div class="modal-box kuitansi-box">
+    <div class="kuitansi-kop">
+      <h4>BUMDES MAJU JAYA DESA CIBEBER</h4>
+      <p>Unit Usaha Pengelolaan Air Bersih • Kec. Kiarapedes, Kab. Purwakarta</p>
+      <p style="font-weight:bold; margin-top:4px; text-decoration:underline;">BUKTI PEMBAYARAN REKENING AIR (LUNAS)</p>
+    </div>
+    <table class="kuitansi-table" id="isiKuitansi"></table>
+    <div class="kuitansi-total">
+      <span>TOTAL DIBAYAR:</span>
+      <span id="kuitansiTotalBayar">Rp 0</span>
+    </div>
+    <div style="display:flex; justify-content:space-between; margin-top:16px; font-size:0.8rem;">
+      <div>
+        <p style="margin:0;">Status: <strong style="color:#166534;">LUNAS</strong></p>
+        <p style="margin:2px 0 0; color:#64748b;" id="kuitansiTglCetak"></p>
+      </div>
+      <div style="text-align:center;">
+        <p style="margin:0;">Petugas / Bendahara,</p>
+        <br><br>
+        <p style="margin:0; font-weight:bold; text-decoration:underline;" id="kuitansiPetugas">Petugas BUMDes</p>
+      </div>
+    </div>
+    <div class="modal-actions no-print" style="margin-top:18px;">
+      <button style="background:#e2e8f0; color:#334155;" onclick="tutupKuitansi()">Tutup</button>
+      <button style="background:#16a34a; color:white;" onclick="cetakKuitansi()">🖨️ Cetak / Simpan PDF</button>
     </div>
   </div>
 </div>
@@ -109,6 +164,7 @@
         <input type="text" id="idPelanggan" placeholder="Contoh: W1-001">
       </div>
     </div>
+
     <div class="row">
       <div class="form-group">
         <label>Nama Pelanggan</label>
@@ -119,7 +175,6 @@
         <input type="text" id="alamatPelanggan" placeholder="Contoh: RT 01 / RW 02">
       </div>
     </div>
-
     <div class="row">
       <div class="form-group">
         <label>Meter Awal (m³)</label>
@@ -136,7 +191,6 @@
       <p>Tarif: <strong id="tampilTarif">Rp 2.500</strong>/m³ + Beban Tetap: <strong id="tampilBeban">Rp 5.000</strong></p>
       <p style="font-size:1.1rem; color:#0369a1;">Total Tagihan: <strong id="tampilTotal">Rp 5.000</strong></p>
     </div>
-
     <div class="form-group">
       <label>Status Pembayaran</label>
       <select id="statusBayar">
@@ -150,7 +204,7 @@
 
     <hr style="margin:24px 0; border:0; border-top:1px solid #cbd5e1;">
     <h3 style="margin-top:0;">📋 Riwayat Entri (<span id="judulRiwayat">Wilayah 1</span>)</h3>
-    <p style="font-size:0.83rem; color:#64748b; margin-top:-8px;">Klik tombol Edit jika ada angka meteran atau status bayar yang keliru.</p>
+    <p style="font-size:0.83rem; color:#64748b; margin-top:-8px;">Klik <b>Edit</b> untuk koreksi data, atau <b>Kuitansi</b> jika status sudah Lunas.</p>
     <div class="table-responsive">
       <table>
         <thead>
@@ -163,17 +217,29 @@
             <th>Aksi</th>
           </tr>
         </thead>
-        <tbody id="tabelRiwayatPetugas">  <!-- TAB 2: DASHBOARD KANTOR -->
+        <tbody id="tabelRiwayatPetugas">
+          <tr><td colspan="6" style="text-align:center;">Belum ada data tercatat bulan ini.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <!-- TAB 2: DASHBOARD KANTOR -->
   <div id="tab-kantor" class="card hidden">
-    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+    <div class="print-header">
+      <h2>LAPORAN PENCATATAN & TAGIHAN AIR BERSIH</h2>
+      <p>BUMDES MAJU JAYA DESA CIBEBER • KECAMATAN KIARAPEDES, KABUPATEN PURWAKARTA</p>
+      <p id="printSubJudul" style="font-weight:bold; margin-top:4px;"></p>
+    </div>
+
+    <div class="no-print" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
       <h3 style="margin:0;">Laporan Masuk Real-Time (3 Wilayah)</h3>
-      <div style="display:flex; gap:8px;">
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn-print" onclick="cetakLaporan()">🖨️ Cetak / Print Laporan</button>
         <button class="btn-success" onclick="exportCSV()">📥 Download Excel (CSV)</button>
         <button class="btn-warning" onclick="kunciKantor()">🔒 Kunci</button>
       </div>
     </div>
-
-    <div class="row" style="margin-top:12px;">
+    <div class="row no-print" style="margin-top:12px;">
       <div class="form-group">
         <label>Filter Bulan</label>
         <input type="month" id="filterBulan" onchange="renderTabel()">
@@ -212,15 +278,16 @@
             <th>Pakai</th>
             <th>Tagihan</th>
             <th>Status</th>
-            <th>Aksi</th>
+            <th class="col-aksi">Aksi</th>
           </tr>
         </thead>
         <tbody id="tabelData">
-          <tr><td colspan="9" style="text-align:center;">Memuat data dari server...</td></tr>
+          <tr><td colspan="9" style="text-align:center;">Belum ada data pada filter ini.</td></tr>
         </tbody>
       </table>
     </div>
   </div>
+
   <!-- TAB 3: PENGATURAN WILAYAH, TARIF & PASSWORD -->
   <div id="tab-tarif" class="card hidden">
     <div style="display:flex; justify-content:space-between; align-items:center;">
@@ -228,7 +295,6 @@
       <button class="btn-warning" onclick="kunciKantor()">🔒 Kunci</button>
     </div>
     <p style="font-size:0.85rem; color:#64748b;">Atur nama wilayah (misal nama dusun/blok) dan petugas penanggung jawabnya.</p>
-    
     <div class="row">
       <div class="form-group">
         <label>Nama Wilayah 1</label>
@@ -286,10 +352,7 @@
     <button class="btn-primary" style="background:#334155;" onclick="gantiPasswordServer()">🔄 Simpan Password Baru</button>
   </div>
 </div>
-
 <!-- Firebase SDK -->
-
-<!-- Pastikan 2 baris SDK Firebase di bawah ini tertulis lengkap berakhiran .js (ketik sambung tanpa spasi jika dipendekkan sistem) -->
 <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
 <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
 
@@ -408,6 +471,7 @@
     }
     if (kantorTerbuka) {
       tampilkanTab(nama);
+      renderTabel();
     } else {
       tabTujuan = nama;
       document.getElementById('inputPassword').value = "";
@@ -550,7 +614,6 @@
       alert("Gagal menyimpan: " + err.message);
     });
   }
-
   function mulaiEdit(key) {
     const item = semuaData.find(d => d.key === key);
     if (!item) return;
@@ -588,6 +651,50 @@
     btnKirim.style.background = "#0284c7";
     document.getElementById('btnBatalEdit').classList.add('hidden');
   }
+
+  function bukaKuitansi(key) {
+    const item = semuaData.find(d => d.key === key);
+    if (!item) return;
+
+    const kodeItem = item.kodeWilayah || "Wilayah 1";
+    const labelWil = dataWilayah[kodeItem] ? dataWilayah[kodeItem].label : (item.namaWilayah || kodeItem);
+
+    document.getElementById('isiKuitansi').innerHTML = `
+      <tr><td style="width:38%;">No. Pelanggan / ID</td><td>: <strong>${item.idPel}</strong></td></tr>
+      <tr><td>Nama Pelanggan</td><td>: <strong>${item.namaPel}</strong></td></tr>
+      <tr><td>Alamat / Wilayah</td><td>: ${item.alamat || '-'} (${labelWil})</td></tr>
+      <tr><td>Bulan Tagihan</td><td>: <strong>${item.bulan}</strong></td></tr>
+      <tr><td>Stand Meter</td><td>: ${item.awal} m³ s/d ${item.akhir} m³</td></tr>
+      <tr><td>Pemakaian Air</td><td>: <strong>${item.pakai} m³</strong></td></tr>
+      <tr><td>Waktu Bayar / Catat</td><td>: ${item.waktu}</td></tr>
+    `;
+    document.getElementById('kuitansiTotalBayar').innerText = "Rp " + item.total.toLocaleString('id-ID');
+    document.getElementById('kuitansiPetugas').innerText = item.petugas || "Petugas BUMDes";
+    document.getElementById('kuitansiTglCetak').innerText = "Dicetak: " + new Date().toLocaleString('id-ID');
+
+    document.getElementById('modalKuitansi').classList.remove('hidden');
+  }
+
+  function tutupKuitansi() {
+    document.getElementById('modalKuitansi').classList.add('hidden');
+    document.body.classList.remove('mode-kuitansi');
+  }
+
+  function cetakKuitansi() {
+    document.body.classList.add('mode-kuitansi');
+    window.print();
+    setTimeout(() => document.body.classList.remove('mode-kuitansi'), 500);
+  }
+
+  function cetakLaporan() {
+    const bulan = document.getElementById('filterBulan').value || "Semua Bulan";
+    const selWil = document.getElementById('filterWilayah');
+    const teksWil = selWil.options[selWil.selectedIndex].text;
+    document.getElementById('printSubJudul').innerText = `Periode: ${bulan} | Wilayah: ${teksWil}`;
+    document.body.classList.remove('mode-kuitansi');
+    window.print();
+  }
+
   function renderRiwayatPetugas() {
     const tbody = document.getElementById('tabelRiwayatPetugas');
     if (!tbody) return;
@@ -605,6 +712,9 @@
     tbody.innerHTML = "";
     list.forEach(item => {
       const badgeClass = item.status === "Lunas" ? "badge-lunas" : "badge-belum";
+      const btnKuitansi = item.status === "Lunas"
+        ? `<button type="button" class="btn-sm-kuitansi" onclick="bukaKuitansi('${item.key}')">🧾 Kuitansi</button>`
+        : "";
       tbody.innerHTML += `
         <tr>
           <td><strong>${item.idPel}</strong> - ${item.namaPel}<br><small>${item.alamat || '-'}</small></td>
@@ -612,12 +722,14 @@
           <td><strong>${item.pakai} m³</strong></td>
           <td>Rp ${item.total.toLocaleString('id-ID')}</td>
           <td><span class="badge ${badgeClass}">${item.status}</span></td>
-          <td><button type="button" class="btn-sm-edit" onclick="mulaiEdit('${item.key}')">✏️ Edit</button></td>
+          <td>
+            <button type="button" class="btn-sm-edit" onclick="mulaiEdit('${item.key}')">✏️ Edit</button>
+            ${btnKuitansi}
+          </td>
         </tr>
       `;
     });
   }
-
   function renderTabel() {
     renderRiwayatPetugas();
     const tbody = document.getElementById('tabelData');
@@ -668,6 +780,9 @@
         const kodeItem = item.kodeWilayah || "Wilayah 1";
         const labelWil = dataWilayah[kodeItem] ? dataWilayah[kodeItem].label : (item.namaWilayah || kodeItem);
         const badgeClass = item.status === "Lunas" ? "badge-lunas" : "badge-belum";
+        const btnKuitansi = item.status === "Lunas"
+          ? `<button type="button" class="btn-sm-kuitansi" onclick="bukaKuitansi('${item.key}')">🧾 Kuitansi</button> `
+          : "";
 
         tbody.innerHTML += `
           <tr>
@@ -683,7 +798,10 @@
                 ${item.status}
               </span>
             </td>
-            <td><button class="btn-danger" onclick="hapusData('${item.key}')">Hapus</button></td>
+            <td class="col-aksi">
+              ${btnKuitansi}
+              <button type="button" class="btn-danger" onclick="hapusData('${item.key}')">Hapus</button>
+            </td>
           </tr>
         `;
       });
