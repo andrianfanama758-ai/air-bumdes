@@ -3,55 +3,49 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pencatatan Air Bersih 3 Wilayah - BUMDes Maju Jaya</title>
+  <title>Sistem Air Bersih BUMDes Maju Jaya - Cibeber</title>
   <style>
     * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
     body { margin: 0; background: #f0f4f8; color: #1e293b; }
     header { background: #0284c7; color: white; padding: 15px 20px; text-align: center; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
-    header h1 { margin: 0; font-size: 1.25rem; }
-    header p { margin: 4px 0 0; font-size: 0.85rem; opacity: 0.9; }
-    .tabs { display: flex; background: #e2e8f0; border-bottom: 2px solid #cbd5e1; }
-    .tab-btn { flex: 1; padding: 12px; border: none; background: none; font-weight: bold; cursor: pointer; font-size: 0.9rem; color: #475569; }
+    header h1 { margin: 0; font-size: 1.2rem; }
+    header p { margin: 4px 0 0; font-size: 0.84rem; opacity: 0.92; }
+    .tabs { display: flex; background: #e2e8f0; border-bottom: 2px solid #cbd5e1; overflow-x: auto; }
+    .tab-btn { flex: 1; min-width: 115px; padding: 11px 8px; border: none; background: none; font-weight: bold; cursor: pointer; font-size: 0.82rem; color: #475569; white-space: nowrap; }
     .tab-btn.active { background: white; color: #0284c7; border-bottom: 3px solid #0284c7; }
-    .container { max-width: 960px; margin: 18px auto; padding: 0 12px; }
+    .container { max-width: 1020px; margin: 16px auto; padding: 0 12px; }
     .card { background: white; padding: 18px; border-radius: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.06); margin-bottom: 20px; }
     .hidden { display: none !important; }
     .form-group { margin-bottom: 12px; }
-    label { display: block; font-weight: 600; margin-bottom: 4px; font-size: 0.88rem; }
-    input, select { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 1rem; }
+    label { display: block; font-weight: 600; margin-bottom: 4px; font-size: 0.86rem; }
+    input, select { width: 100%; padding: 9px 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.95rem; }
     input:focus, select:focus { outline: none; border-color: #0284c7; }
     input[readonly] { background: #f1f5f9; color: #475569; font-weight: 600; }
     .row { display: flex; gap: 10px; flex-wrap: wrap; }
     .row .form-group { flex: 1; min-width: 140px; }
     button.btn-primary { width: 100%; padding: 12px; background: #0284c7; color: white; border: none; border-radius: 6px; font-size: 1rem; font-weight: bold; cursor: pointer; }
     button.btn-primary:hover { background: #0369a1; }
-    button.btn-success { padding: 9px 14px; background: #16a34a; color: white; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; }
-    button.btn-print { padding: 9px 14px; background: #4f46e5; color: white; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; }
-    button.btn-warning { padding: 9px 14px; background: #d97706; color: white; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; }
-    button.btn-sm-edit { padding: 5px 8px; background: #0284c7; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 0.76rem; font-weight: bold; margin: 2px 0; }
-    button.btn-sm-kuitansi { padding: 5px 8px; background: #16a34a; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 0.76rem; font-weight: bold; margin: 2px 0; }
-    button.btn-danger { padding: 5px 8px; background: #dc2626; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 0.76rem; margin: 2px 0; }
+    button.btn-success { padding: 8px 12px; background: #16a34a; color: white; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 0.85rem; }
+    button.btn-print { padding: 8px 12px; background: #4f46e5; color: white; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 0.85rem; }
+    button.btn-warning { padding: 8px 12px; background: #d97706; color: white; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 0.85rem; }
+    button.btn-sm-edit { padding: 4px 7px; background: #0284c7; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 0.74rem; font-weight: bold; margin: 2px 0; }
+    button.btn-sm-kuitansi { padding: 4px 7px; background: #16a34a; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 0.74rem; font-weight: bold; margin: 2px 0; }
+    button.btn-sm-wa { padding: 4px 7px; background: #22c55e; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 0.74rem; font-weight: bold; margin: 2px 0; }
+    button.btn-danger { padding: 4px 7px; background: #dc2626; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 0.74rem; margin: 2px 0; }
+
     .summary-box { background: #e0f2fe; padding: 12px; border-radius: 6px; margin-bottom: 14px; border-left: 4px solid #0284c7; }
-    .summary-box p { margin: 4px 0; font-size: 0.92rem; }
+    .summary-box p { margin: 4px 0; font-size: 0.9rem; }
+    .kas-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-bottom: 15px; }
+    .kas-card { padding: 12px; border-radius: 8px; border: 1px solid #cbd5e1; background: #f8fafc; }
+    .kas-card h4 { margin: 0 0 4px; font-size: 0.85rem; color: #475569; }
+    .kas-card .angka { font-size: 1.15rem; font-weight: bold; }
     .wilayah-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-bottom: 14px; }
-    .wilayah-card { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px; font-size: 0.85rem; }
-    .wilayah-card h4 { margin: 0 0 6px 0; color: #0284c7; font-size: 0.92rem; }
+    .wilayah-card { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px; font-size: 0.84rem; }
+    .wilayah-card h4 { margin: 0 0 6px 0; color: #0284c7; font-size: 0.9rem; }
     .wilayah-card p { margin: 3px 0; }
-    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.83rem; }
-    th, td { border: 1px solid #cbd5e1; padding: 8px; text-align: left; }
-    th { background: #f8fafc; color: #334155; }
-    .table-responsive { overflow-x: auto; }
-    .badge { padding: 4px 8px; border-radius: 12px; font-size: 0.75rem; font-weight: bold; display: inline-block; }
-    .badge-lunas { background: #dcfce7; color: #166534; }
-    .badge-belum { background: #fee2e2; color: #991b1b; }
-    .badge-wilayah { background: #e0e7ff; color: #3730a3; padding: 3px 7px; border-radius: 6px; font-size: 0.75rem; font-weight: bold; }
-    .status-conn { font-size: 0.78rem; padding: 4px 10px; border-radius: 12px; display: inline-block; margin-top: 6px; font-weight: bold; }
-    .online { background: #dcfce7; color: #166534; }
-    .offline { background: #fee2e2; color: #991b1b; }
     .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.65); display: flex; align-items: center; justify-content: center; z-index: 999; padding: 15px; overflow-y: auto; }
     .modal-box { background: white; padding: 22px; border-radius: 10px; max-width: 380px; width: 100%; box-shadow: 0 10px 25px rgba(0,0,0,0.25); text-align: center; }
     .modal-box.kuitansi-box { max-width: 480px; text-align: left; border: 2px solid #0f172a; }
-
     .modal-box h3 { margin-top: 0; color: #0284c7; }
     .modal-actions { display: flex; gap: 10px; margin-top: 15px; }
     .modal-actions button { flex: 1; padding: 10px; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; }
@@ -71,7 +65,7 @@
       .print-header h2 { margin: 0; font-size: 1.15rem; text-transform: uppercase; }
       .print-header p { margin: 4px 0 0; font-size: 0.85rem; }
       th, td { border: 1px solid #000; padding: 6px; font-size: 0.78rem; }
-      .wilayah-grid { grid-template-columns: repeat(3, 1fr); }
+      .wilayah-grid, .kas-grid { grid-template-columns: repeat(3, 1fr); }
       body.mode-kuitansi .container { display: none !important; }
       body.mode-kuitansi #modalKuitansi { position: static; background: none; padding: 0; display: block !important; }
       body.mode-kuitansi .kuitansi-box { box-shadow: none; max-width: 100%; border: 2px solid #000; }
@@ -82,14 +76,17 @@
 
 <header>
   <h1>💧 PENCATATAN AIR BERSIH BUMDES MAJU JAYA</h1>
-  <p>Unit Usaha Pengelolaan Air Bersih - Desa Cibeber, Kec. Kiarapedes</p>
+  <p>Unit Usaha Pengelolaan Air Bersih • Desa Cibeber, Kec. Kiarapedes</p>
   <div id="connStatus" class="status-conn offline">Menghubungkan ke Server Kantor...</div>
 </header>
 
 <div class="tabs">
   <button class="tab-btn active" id="btn-petugas" onclick="pilihTab('petugas')">📱 Input Petugas</button>
   <button class="tab-btn" id="btn-kantor" onclick="pilihTab('kantor')">🔒 Data Kantor</button>
-  <button class="tab-btn" id="btn-tarif" onclick="pilihTab('tarif')">🔒 Wilayah, Tarif & Sandi</button>
+  <button class="tab-btn" id="btn-pelanggan" onclick="pilihTab('pelanggan')">🔒 Master Pelanggan</button>
+  <button class="tab-btn" id="btn-tunggakan" onclick="pilihTab('tunggakan')">🔒 Tunggakan</button>
+  <button class="tab-btn" id="btn-kas" onclick="pilihTab('kas')">🔒 Kas & Biaya</button>
+  <button class="tab-btn" id="btn-tarif" onclick="pilihTab('tarif')">🔒 Tarif & Sandi</button>
 </div>
 <!-- MODAL LOGIN KANTOR -->
 <div id="modalLogin" class="modal-overlay hidden">
@@ -137,7 +134,7 @@
 <div class="container">
   <!-- TAB 1: FORM INPUT PETUGAS -->
   <div id="tab-petugas" class="card">
-    <h3 style="margin-top:0;">Catat Meteran Pelanggan</h3>
+    <h3 style="margin-top:0;">Catat Meteran & Tagihan Pelanggan</h3>
     
     <div class="row">
       <div class="form-group">
@@ -154,14 +151,21 @@
       </div>
     </div>
 
+    <div class="form-group" style="background:#f8fafc; padding:10px; border-radius:6px; border:1px dashed #0284c7;">
+      <label style="color:#0284c7;">🔍 Pilih Pelanggan Terdaftar (Isi Otomatis Nama, Tarif & Meter Awal)</label>
+      <select id="pilihMasterPelanggan" onchange="isiDariMaster()">
+        <option value="">-- Pelanggan Baru (ID Otomatis) --</option>
+      </select>
+    </div>
+
     <div class="row">
       <div class="form-group">
         <label>Bulan Tagihan</label>
         <input type="month" id="bulanTagihan" onchange="renderRiwayatPetugas()">
       </div>
       <div class="form-group">
-        <label>No. Pelanggan / ID</label>
-        <input type="text" id="idPelanggan" placeholder="Contoh: W1-001">
+        <label>ID Pelanggan (Otomatis Urutan Wilayah)</label>
+        <input type="text" id="idPelanggan" readonly>
       </div>
     </div>
 
@@ -171,11 +175,28 @@
         <input type="text" id="namaPelanggan" placeholder="Nama Kepala Keluarga">
       </div>
       <div class="form-group">
-        <label>Alamat / RT-RW</label>
-        <input type="text" id="alamatPelanggan" placeholder="Contoh: RT 01 / RW 02">
+        <label>No. WhatsApp (Opsional)</label>
+        <input type="tel" id="waPelanggan" placeholder="Contoh: 08123456789">
       </div>
     </div>
     <div class="row">
+      <div class="form-group">
+        <label>Alamat / RT-RW</label>
+        <input type="text" id="alamatPelanggan" placeholder="Contoh: RT 01 / RW 02">
+      </div>
+      <div class="form-group">
+        <label>Golongan Tarif (Klik Pilih Tarif)</label>
+        <select id="golonganTarif" onchange="ubahGolonganTarif()">
+          <option value="RT1">Rumah Tangga 1 (RT 1)</option>
+          <option value="RT2">Rumah Tangga 2 (RT 2)</option>
+          <option value="RT3">Rumah Tangga 3 (RT 3)</option>
+          <option value="NIAGA">Tarif Niaga</option>
+          <option value="FLAT">Tarif Flat / Rata Bulanan (Tanpa Kubikasi)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="row" id="blokMeteran">
       <div class="form-group">
         <label>Meter Awal (m³)</label>
         <input type="number" id="meterAwal" value="0" oninput="hitungTagihan()">
@@ -187,10 +208,11 @@
     </div>
 
     <div class="summary-box">
-      <p>Pemakaian Air: <strong id="tampilPemakaian">0 m³</strong></p>
-      <p>Tarif: <strong id="tampilTarif">Rp 2.500</strong>/m³ + Beban Tetap: <strong id="tampilBeban">Rp 5.000</strong></p>
+      <p id="barisPemakaian">Pemakaian Air: <strong id="tampilPemakaian">0 m³</strong></p>
+      <p id="barisRincianTarif">Golongan: <strong id="tampilGolongan">Rumah Tangga 1</strong> • Tarif: <strong id="tampilTarif">Rp 2.000</strong>/m³ + Beban: <strong id="tampilBeban">Rp 5.000</strong></p>
       <p style="font-size:1.1rem; color:#0369a1;">Total Tagihan: <strong id="tampilTotal">Rp 5.000</strong></p>
     </div>
+
     <div class="form-group">
       <label>Status Pembayaran</label>
       <select id="statusBayar">
@@ -204,13 +226,14 @@
 
     <hr style="margin:24px 0; border:0; border-top:1px solid #cbd5e1;">
     <h3 style="margin-top:0;">📋 Riwayat Entri (<span id="judulRiwayat">Wilayah 1</span>)</h3>
-    <p style="font-size:0.83rem; color:#64748b; margin-top:-8px;">Klik <b>Edit</b> untuk koreksi data, atau <b>Kuitansi</b> jika status sudah Lunas.</p>
+    <p style="font-size:0.83rem; color:#64748b; margin-top:-8px;">Klik <b>Edit</b> untuk koreksi, <b>WA</b> untuk kirim tagihan/struk, atau <b>Kuitansi</b> jika Lunas.</p>
+
     <div class="table-responsive">
       <table>
         <thead>
           <tr>
             <th>ID & Nama</th>
-            <th>Meter</th>
+            <th>Tarif & Meter</th>
             <th>Pakai</th>
             <th>Tagihan</th>
             <th>Status</th>
@@ -234,8 +257,8 @@
     <div class="no-print" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
       <h3 style="margin:0;">Laporan Masuk Real-Time (3 Wilayah)</h3>
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        <button class="btn-print" onclick="cetakLaporan()">🖨️ Cetak / Print Laporan</button>
-        <button class="btn-success" onclick="exportCSV()">📥 Download Excel (CSV)</button>
+        <button class="btn-print" onclick="cetakLaporan('kantor')">🖨️ Cetak Laporan</button>
+        <button class="btn-success" onclick="exportCSV()">📥 Excel (CSV)</button>
         <button class="btn-warning" onclick="kunciKantor()">🔒 Kunci</button>
       </div>
     </div>
@@ -258,6 +281,7 @@
         <input type="text" id="cariPelanggan" placeholder="Ketik nama atau ID..." onkeyup="renderTabel()">
       </div>
     </div>
+
     <!-- REKAP PER WILAYAH -->
     <div class="wilayah-grid" id="rekapWilayahGrid"></div>
 
@@ -274,7 +298,7 @@
             <th>Wilayah & Petugas</th>
             <th>Bulan</th>
             <th>ID & Nama</th>
-            <th>Meter</th>
+            <th>Tarif & Meter</th>
             <th>Pakai</th>
             <th>Tagihan</th>
             <th>Status</th>
@@ -288,13 +312,165 @@
     </div>
   </div>
 
-  <!-- TAB 3: PENGATURAN WILAYAH, TARIF & PASSWORD -->
+  <!-- TAB 3: MASTER PELANGGAN -->
+  <div id="tab-pelanggan" class="card hidden">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+      <h3 style="margin:0;">👥 Data Master Pelanggan</h3>
+      <button class="btn-warning" onclick="kunciKantor()">🔒 Kunci</button>
+    </div>
+    <p style="font-size:0.84rem; color:#64748b;">Daftarkan data tetap warga. ID Pelanggan dibuat otomatis urut per wilayah.</p>
+
+    <div class="row">
+      <div class="form-group">
+        <label>Wilayah</label>
+        <select id="masterWilayah" onchange="updatePreviewIdMaster()">
+          <option value="Wilayah 1">Wilayah 1</option>
+          <option value="Wilayah 2">Wilayah 2</option>
+          <option value="Wilayah 3">Wilayah 3</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>ID Otomatis</label>
+        <input type="text" id="masterIdOtomatis" readonly>
+      </div>
+      <div class="form-group">
+        <label>Golongan Tarif Tetap</label>
+        <select id="masterTarif">
+          <option value="RT1">Rumah Tangga 1 (RT 1)</option>
+          <option value="RT2">Rumah Tangga 2 (RT 2)</option>
+          <option value="RT3">Rumah Tangga 3 (RT 3)</option>
+          <option value="NIAGA">Tarif Niaga</option>
+          <option value="FLAT">Tarif Flat / Rata Bulanan</option>
+        </select>
+      </div>
+    </div>
+    <div class="row">
+      <div class="form-group">
+        <label>Nama Pelanggan</label>
+        <input type="text" id="masterNama" placeholder="Nama Kepala Keluarga">
+      </div>
+      <div class="form-group">
+        <label>Alamat / RT-RW</label>
+        <input type="text" id="masterAlamat" placeholder="Contoh: RT 01 / RW 02">
+      </div>
+      <div class="form-group">
+        <label>No. WhatsApp</label>
+        <input type="tel" id="masterWa" placeholder="Contoh: 08123456789">
+      </div>
+    </div>
+    <button class="btn-primary" onclick="simpanMasterPelanggan()">➕ Simpan Pelanggan Baru</button>
+
+    <div class="table-responsive" style="margin-top:16px;">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Wilayah</th>
+            <th>Nama & Alamat</th>
+            <th>No. WA</th>
+            <th>Golongan Tarif</th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="tabelMasterPelanggan">
+          <tr><td colspan="6" style="text-align:center;">Belum ada data master pelanggan.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <!-- TAB 4: DAFTAR TUNGGAKAN WARGA -->
+  <div id="tab-tunggakan" class="card hidden">
+    <div class="no-print" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+      <h3 style="margin:0;">⚠️ Rekap Tunggakan Pelanggan (Semua Bulan)</h3>
+      <div style="display:flex; gap:8px;">
+        <button class="btn-print" onclick="cetakLaporan('tunggakan')">🖨️ Cetak Tunggakan</button>
+        <button class="btn-warning" onclick="kunciKantor()">🔒 Kunci</button>
+      </div>
+    </div>
+
+    <div class="summary-box" style="margin-top:12px; background:#fef2f2; border-left-color:#dc2626;">
+      <p>Total Rekening Menunggak: <strong id="totItemTunggakan" style="color:#991b1b;">0</strong> | Total Piutang Air: <strong id="totRpTunggakan" style="color:#991b1b;">Rp 0</strong></p>
+    </div>
+
+    <div class="table-responsive">
+      <table>
+        <thead>
+          <tr>
+            <th>Bulan</th>
+            <th>Wilayah</th>
+            <th>ID & Nama</th>
+            <th>Pemakaian</th>
+            <th>Tagihan</th>
+            <th class="col-aksi">Tindakan</th>
+          </tr>
+        </thead>
+        <tbody id="tabelTunggakan">
+          <tr><td colspan="6" style="text-align:center;">Tidak ada tunggakan.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <!-- TAB 5: KAS & PENGELUARAN OPERASIONAL -->
+  <div id="tab-kas" class="card hidden">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+      <h3 style="margin:0;">💸 Kas & Pengeluaran Operasional Air Bersih</h3>
+      <button class="btn-warning" onclick="kunciKantor()">🔒 Kunci</button>
+    </div>
+
+    <div class="kas-grid" style="margin-top:12px;">
+      <div class="kas-card">
+        <h4>Total Pemasukan Air (Lunas)</h4>
+        <div class="angka" style="color:#16a34a;" id="kasMasuk">Rp 0</div>
+      </div>
+      <div class="kas-card">
+        <h4>Total Biaya Operasional</h4>
+        <div class="angka" style="color:#dc2626;" id="kasKeluar">Rp 0</div>
+      </div>
+      <div class="kas-card" style="background:#e0f2fe; border-color:#0284c7;">
+        <h4>Saldo Bersih Unit Air</h4>
+        <div class="angka" style="color:#0369a1;" id="kasSaldo">Rp 0</div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="form-group">
+        <label>Tanggal</label>
+        <input type="date" id="tglBiaya">
+      </div>
+      <div class="form-group">
+        <label>Keterangan Pengeluaran</label>
+        <input type="text" id="ketBiaya" placeholder="Contoh: Beli Pipa, Listrik Pompa, Honor">
+      </div>
+      <div class="form-group">
+        <label>Nominal (Rp)</label>
+        <input type="number" id="nomBiaya" placeholder="Contoh: 150000">
+      </div>
+    </div>
+    <button class="btn-primary" onclick="simpanBiaya()">➕ Catat Pengeluaran</button>
+
+    <div class="table-responsive" style="margin-top:16px;">
+      <table>
+        <thead>
+          <tr>
+            <th>Tanggal</th>
+            <th>Keterangan Biaya</th>
+            <th>Nominal</th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="tabelBiaya">
+          <tr><td colspan="4" style="text-align:center;">Belum ada pengeluaran tercatat.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <!-- TAB 6: PENGATURAN WILAYAH, 5 TARIF & PASSWORD -->
   <div id="tab-tarif" class="card hidden">
     <div style="display:flex; justify-content:space-between; align-items:center;">
       <h3 style="margin-top:0;">🗺️ Pengaturan 3 Wilayah & Petugas</h3>
       <button class="btn-warning" onclick="kunciKantor()">🔒 Kunci</button>
     </div>
-    <p style="font-size:0.85rem; color:#64748b;">Atur nama wilayah (misal nama dusun/blok) dan petugas penanggung jawabnya.</p>
+
     <div class="row">
       <div class="form-group">
         <label>Nama Wilayah 1</label>
@@ -305,7 +481,6 @@
         <input type="text" id="petugasW1" value="Petugas 1">
       </div>
     </div>
-
     <div class="row">
       <div class="form-group">
         <label>Nama Wilayah 2</label>
@@ -326,24 +501,42 @@
         <input type="text" id="petugasW3" value="Petugas 3">
       </div>
     </div>
-
     <hr style="margin:20px 0; border:0; border-top:1px solid #cbd5e1;">
+    <h3 style="margin-top:0;">💰 Pengaturan 5 Golongan Tarif Air</h3>
 
-    <h3 style="margin-top:0;">💰 Pengaturan Tarif Air BUMDes</h3>
     <div class="row">
       <div class="form-group">
-        <label>Tarif per m³ (Rp)</label>
-        <input type="number" id="setTarif" value="2500">
+        <label>Rumah Tangga 1 (Rp/m³)</label>
+        <input type="number" id="setTarifRT1" value="2000">
       </div>
       <div class="form-group">
-        <label>Biaya Beban / Abodemen (Rp)</label>
+        <label>Rumah Tangga 2 (Rp/m³)</label>
+        <input type="number" id="setTarifRT2" value="2500">
+      </div>
+      <div class="form-group">
+        <label>Rumah Tangga 3 (Rp/m³)</label>
+        <input type="number" id="setTarifRT3" value="3000">
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="form-group">
+        <label>Tarif Niaga (Rp/m³)</label>
+        <input type="number" id="setTarifNiaga" value="4000">
+      </div>
+      <div class="form-group">
+        <label>Tarif Flat / Rata Bulanan (Rp/Bulan)</label>
+        <input type="number" id="setTarifFlat" value="25000">
+      </div>
+      <div class="form-group">
+        <label>Biaya Beban Gol. Meteran (Rp)</label>
         <input type="number" id="setBeban" value="5000">
       </div>
     </div>
-    <button class="btn-primary" onclick="simpanPengaturanServer()">💾 Simpan Wilayah & Tarif</button>
+
+    <button class="btn-primary" onclick="simpanPengaturanServer()">💾 Simpan Wilayah & Semua Tarif</button>
 
     <hr style="margin:24px 0; border:0; border-top:1px solid #cbd5e1;">
-
     <h3 style="margin-top:0;">🔑 Ganti Password Akses Kantor</h3>
     <div class="form-group">
       <label>Password Baru Kantor</label>
@@ -361,12 +554,29 @@
 
   let db = null;
   let semuaData = [];
+  let semuaPelanggan = [];
+  let semuaBiaya = [];
   let keySedangEdit = null;
-  let tarifPerM3 = 2500;
-  let biayaBeban = 5000;
   let passwordKantor = "admin123";
   let kantorTerbuka = false;
   let tabTujuan = "";
+
+  let cfgTarif = {
+    RT1: 2000,
+    RT2: 2500,
+    RT3: 3000,
+    NIAGA: 4000,
+    FLAT: 25000,
+    beban: 5000
+  };
+
+  const labelGolongan = {
+    RT1: "Rumah Tangga 1",
+    RT2: "Rumah Tangga 2",
+    RT3: "Rumah Tangga 3",
+    NIAGA: "Tarif Niaga",
+    FLAT: "Tarif Flat (Bulanan)"
+  };
 
   let dataWilayah = {
     "Wilayah 1": { label: "Wilayah 1", petugas: "Petugas 1" },
@@ -377,6 +587,7 @@
   const bulanIni = now.toISOString().slice(0, 7);
   document.getElementById('bulanTagihan').value = bulanIni;
   document.getElementById('filterBulan').value = bulanIni;
+  document.getElementById('tglBiaya').value = now.toISOString().slice(0, 10);
 
   window.onload = function() {
     const savedWilayah = localStorage.getItem('bumdes_wilayah_aktif');
@@ -399,12 +610,16 @@
           statusEl.className = "status-conn offline";
         }
       });
-      // Sinkronisasi pengaturan wilayah, tarif & password dari server
+      // Sinkronisasi pengaturan wilayah, 5 tarif & password dari server
       db.ref('pengaturan_air').on('value', (snap) => {
         if (snap.exists()) {
           const cfg = snap.val();
-          tarifPerM3 = parseInt(cfg.tarif) || 2500;
-          biayaBeban = parseInt(cfg.beban) || 5000;
+          cfgTarif.RT1 = parseInt(cfg.RT1) || 2000;
+          cfgTarif.RT2 = parseInt(cfg.RT2) || 2500;
+          cfgTarif.RT3 = parseInt(cfg.RT3) || 3000;
+          cfgTarif.NIAGA = parseInt(cfg.NIAGA) || 4000;
+          cfgTarif.FLAT = parseInt(cfg.FLAT) || 25000;
+          cfgTarif.beban = parseInt(cfg.beban) || 5000;
           if (cfg.password) passwordKantor = cfg.password;
 
           if (cfg.wilayah) {
@@ -417,14 +632,17 @@
             document.getElementById('petugasW3').value = dataWilayah["Wilayah 3"].petugas;
           }
 
-          document.getElementById('setTarif').value = tarifPerM3;
-          document.getElementById('setBeban').value = biayaBeban;
+          document.getElementById('setTarifRT1').value = cfgTarif.RT1;
+          document.getElementById('setTarifRT2').value = cfgTarif.RT2;
+          document.getElementById('setTarifRT3').value = cfgTarif.RT3;
+          document.getElementById('setTarifNiaga').value = cfgTarif.NIAGA;
+          document.getElementById('setTarifFlat').value = cfgTarif.FLAT;
+          document.getElementById('setBeban').value = cfgTarif.beban;
           terapkanLabelWilayah();
           hitungTagihan();
-          renderTabel();
+          renderSemua();
         }
       });
-
       // Sinkronisasi data pencatatan real-time
       db.ref('pencatatan_air').on('value', (snapshot) => {
         semuaData = [];
@@ -432,13 +650,66 @@
           semuaData.push({ key: child.key, ...child.val() });
         });
         semuaData.reverse();
-        renderTabel();
+        renderSemua();
+      });
+
+      // Sinkronisasi data master pelanggan
+      db.ref('master_pelanggan').on('value', (snapshot) => {
+        semuaPelanggan = [];
+        snapshot.forEach((child) => {
+          semuaPelanggan.push({ key: child.key, ...child.val() });
+        });
+        renderSemua();
+      });
+
+      // Sinkronisasi data pengeluaran operasional
+      db.ref('biaya_air').on('value', (snapshot) => {
+        semuaBiaya = [];
+        snapshot.forEach((child) => {
+          semuaBiaya.push({ key: child.key, ...child.val() });
+        });
+        semuaBiaya.reverse();
+        renderSemua();
       });
 
     } catch (e) {
       alert("Gagal menghubungkan ke Firebase: " + e.message);
     }
   };
+  function renderSemua() {
+    updateDropdownMaster();
+    updatePreviewIdMaster();
+    if (!keySedangEdit && !document.getElementById('pilihMasterPelanggan').value) {
+      document.getElementById('idPelanggan').value = buatIdOtomatis(document.getElementById('pilihWilayah').value);
+    }
+    renderRiwayatPetugas();
+    renderTabel();
+    renderMasterPelanggan();
+    renderTunggakan();
+    renderKas();
+  }
+
+  function buatIdOtomatis(kodeWilayah) {
+    const prefix = kodeWilayah === "Wilayah 1" ? "W1-" : (kodeWilayah === "Wilayah 2" ? "W2-" : "W3-");
+    let maxUrut = 0;
+
+    semuaPelanggan.forEach(p => {
+      if (p.idPel && p.idPel.startsWith(prefix)) {
+        const num = parseInt(p.idPel.replace(prefix, "")) || 0;
+        if (num > maxUrut) maxUrut = num;
+      }
+    });
+
+    semuaData.forEach(d => {
+      if (d.idPel && d.idPel.startsWith(prefix)) {
+        const num = parseInt(d.idPel.replace(prefix, "")) || 0;
+        if (num > maxUrut) maxUrut = num;
+      }
+    });
+
+    const urutBerikutnya = String(maxUrut + 1).padStart(3, '0');
+    return prefix + urutBerikutnya;
+  }
 
   function terapkanLabelWilayah() {
     const selInput = document.getElementById('pilihWilayah');
@@ -455,13 +726,108 @@
     selFilter.options[3].text = dataWilayah["Wilayah 3"].label + " (" + dataWilayah["Wilayah 3"].petugas + ")";
     selFilter.value = valFilter;
 
+    const selMaster = document.getElementById('masterWilayah');
+    const valMaster = selMaster.value;
+    selMaster.options[0].text = dataWilayah["Wilayah 1"].label;
+    selMaster.options[1].text = dataWilayah["Wilayah 2"].label;
+    selMaster.options[2].text = dataWilayah["Wilayah 3"].label;
+    selMaster.value = valMaster;
+
     updatePetugasOtomatis();
   }
   function updatePetugasOtomatis() {
     const kodeWilayah = document.getElementById('pilihWilayah').value;
     localStorage.setItem('bumdes_wilayah_aktif', kodeWilayah);
     document.getElementById('namaPetugas').value = dataWilayah[kodeWilayah].petugas;
+    if (!keySedangEdit) {
+      document.getElementById('pilihMasterPelanggan').value = "";
+      document.getElementById('idPelanggan').value = buatIdOtomatis(kodeWilayah);
+    }
+    updateDropdownMaster();
     renderRiwayatPetugas();
+  }
+
+  function updateDropdownMaster() {
+    const sel = document.getElementById('pilihMasterPelanggan');
+    if (!sel) return;
+    const kodeWilayah = document.getElementById('pilihWilayah').value;
+    const valLama = sel.value;
+
+    sel.innerHTML = `<option value="">-- Pelanggan Baru (ID Otomatis: ${buatIdOtomatis(kodeWilayah)}) --</option>`;
+    const listWil = semuaPelanggan.filter(p => (p.kodeWilayah || "Wilayah 1") === kodeWilayah);
+    listWil.sort((a, b) => (a.idPel || "").localeCompare(b.idPel || ""));
+
+    listWil.forEach(p => {
+      sel.innerHTML += `<option value="${p.key}">${p.idPel} - ${p.namaPel} (${labelGolongan[p.golongan] || 'RT 1'})</option>`;
+    });
+    sel.value = valLama;
+  }
+
+  function isiDariMaster() {
+    const keyMaster = document.getElementById('pilihMasterPelanggan').value;
+    const kodeWilayah = document.getElementById('pilihWilayah').value;
+
+    if (!keyMaster) {
+      document.getElementById('idPelanggan').value = buatIdOtomatis(kodeWilayah);
+      document.getElementById('namaPelanggan').value = "";
+      document.getElementById('waPelanggan').value = "";
+      document.getElementById('alamatPelanggan').value = "";
+      document.getElementById('golonganTarif').value = "RT1";
+      document.getElementById('meterAwal').value = "0";
+      document.getElementById('meterAkhir').value = "0";
+      ubahGolonganTarif();
+      return;
+    }
+
+    const p = semuaPelanggan.find(item => item.key === keyMaster);
+    if (!p) return;
+
+    document.getElementById('idPelanggan').value = p.idPel;
+    document.getElementById('namaPelanggan').value = p.namaPel;
+    document.getElementById('waPelanggan').value = p.wa || "";
+    document.getElementById('alamatPelanggan').value = p.alamat || "";
+    document.getElementById('golonganTarif').value = p.golongan || "RT1";
+
+    // Cari meter akhir terakhir milik pelanggan ini untuk diisi otomatis ke meter awal
+    const riwayatPel = semuaData.find(d => d.idPel === p.idPel);
+    const meterTerakhir = riwayatPel ? (parseFloat(riwayatPel.akhir) || 0) : 0;
+    document.getElementById('meterAwal').value = meterTerakhir;
+    document.getElementById('meterAkhir').value = meterTerakhir;
+
+    ubahGolonganTarif();
+  }
+  function ubahGolonganTarif() {
+    const gol = document.getElementById('golonganTarif').value;
+    const blokMeter = document.getElementById('blokMeteran');
+    if (gol === "FLAT") {
+      blokMeter.style.opacity = "0.55";
+    } else {
+      blokMeter.style.opacity = "1";
+    }
+    hitungTagihan();
+  }
+
+  function hitungTagihan() {
+    const gol = document.getElementById('golonganTarif').value;
+    const namaGol = labelGolongan[gol] || "Rumah Tangga 1";
+    const awal = parseFloat(document.getElementById('meterAwal').value) || 0;
+    const akhir = parseFloat(document.getElementById('meterAkhir').value) || 0;
+    const pakai = Math.max(0, akhir - awal);
+
+    let total = 0;
+    if (gol === "FLAT") {
+      total = cfgTarif.FLAT;
+      document.getElementById('tampilPemakaian').innerText = pakai + " m³ (Tarif Rata/Flat)";
+      document.getElementById('barisRincianTarif').innerHTML = `Golongan: <strong>${namaGol}</strong> • Paket Bulanan Tetap (Tanpa Hitung Kubikasi)`;
+    } else {
+      const hargaPerM3 = cfgTarif[gol] || 2000;
+      total = (pakai * hargaPerM3) + cfgTarif.beban;
+      document.getElementById('tampilPemakaian').innerText = pakai + " m³";
+      document.getElementById('barisRincianTarif').innerHTML = `Golongan: <strong>${namaGol}</strong> • Tarif: <strong>Rp ${hargaPerM3.toLocaleString('id-ID')}</strong>/m³ + Beban: <strong>Rp ${cfgTarif.beban.toLocaleString('id-ID')}</strong>`;
+    }
+
+    document.getElementById('tampilTotal').innerText = "Rp " + total.toLocaleString('id-ID');
+    return { pakai, total, gol, namaGol };
   }
 
   function pilihTab(nama) {
@@ -471,7 +837,7 @@
     }
     if (kantorTerbuka) {
       tampilkanTab(nama);
-      renderTabel();
+      renderSemua();
     } else {
       tabTujuan = nama;
       document.getElementById('inputPassword').value = "";
@@ -479,7 +845,6 @@
       setTimeout(() => document.getElementById('inputPassword').focus(), 100);
     }
   }
-
   function tutupModal() {
     document.getElementById('modalLogin').classList.add('hidden');
   }
@@ -489,38 +854,40 @@
     if (input === passwordKantor) {
       kantorTerbuka = true;
       document.getElementById('btn-kantor').innerText = "💻 Data Kantor";
-      document.getElementById('btn-tarif').innerText = "⚙️ Wilayah, Tarif & Sandi";
+      document.getElementById('btn-pelanggan').innerText = "👥 Master Pelanggan";
+      document.getElementById('btn-tunggakan').innerText = "⚠️ Tunggakan";
+      document.getElementById('btn-kas').innerText = "💸 Kas & Biaya";
+      document.getElementById('btn-tarif').innerText = "⚙️ Tarif & Sandi";
       tutupModal();
       tampilkanTab(tabTujuan);
-      renderTabel();
+      renderSemua();
     } else {
       alert("❌ Password salah!");
       document.getElementById('inputPassword').value = "";
       document.getElementById('inputPassword').focus();
     }
   }
+
   function kunciKantor() {
     kantorTerbuka = false;
     document.getElementById('btn-kantor').innerText = "🔒 Data Kantor";
-    document.getElementById('btn-tarif').innerText = "🔒 Wilayah, Tarif & Sandi";
+    document.getElementById('btn-pelanggan').innerText = "🔒 Master Pelanggan";
+    document.getElementById('btn-tunggakan').innerText = "🔒 Tunggakan";
+    document.getElementById('btn-kas').innerText = "🔒 Kas & Biaya";
+    document.getElementById('btn-tarif').innerText = "🔒 Tarif & Sandi";
     tampilkanTab('petugas');
   }
 
   function tampilkanTab(nama) {
     document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-    document.getElementById('tab-petugas').classList.add('hidden');
-    document.getElementById('tab-kantor').classList.add('hidden');
-    document.getElementById('tab-tarif').classList.add('hidden');
-
+    ['tab-petugas', 'tab-kantor', 'tab-pelanggan', 'tab-tunggakan', 'tab-kas', 'tab-tarif'].forEach(id => {
+      document.getElementById(id).classList.add('hidden');
+    });
     document.getElementById('btn-' + nama).classList.add('active');
     document.getElementById('tab-' + nama).classList.remove('hidden');
   }
-
   function simpanPengaturanServer() {
     if (!db) return alert("Server belum terhubung!");
-    const tarifBaru = parseInt(document.getElementById('setTarif').value) || 0;
-    const bebanBaru = parseInt(document.getElementById('setBeban').value) || 0;
-
     const wilayahBaru = {
       "Wilayah 1": {
         label: document.getElementById('namaW1').value.trim() || "Wilayah 1",
@@ -537,13 +904,18 @@
     };
 
     db.ref('pengaturan_air').update({
-      tarif: tarifBaru,
-      beban: bebanBaru,
+      RT1: parseInt(document.getElementById('setTarifRT1').value) || 0,
+      RT2: parseInt(document.getElementById('setTarifRT2').value) || 0,
+      RT3: parseInt(document.getElementById('setTarifRT3').value) || 0,
+      NIAGA: parseInt(document.getElementById('setTarifNiaga').value) || 0,
+      FLAT: parseInt(document.getElementById('setTarifFlat').value) || 0,
+      beban: parseInt(document.getElementById('setBeban').value) || 0,
       wilayah: wilayahBaru
     }).then(() => {
-      alert("✅ Pengaturan 3 wilayah, petugas & tarif berhasil disimpan!");
+      alert("✅ Pengaturan 3 wilayah & 5 golongan tarif berhasil disimpan!");
     });
   }
+
   function gantiPasswordServer() {
     if (!db) return alert("Server belum terhubung!");
     const passBaru = document.getElementById('passwordBaru').value.trim();
@@ -559,21 +931,61 @@
       alert("✅ Password kantor berhasil diubah!");
     });
   }
-
-  function hitungTagihan() {
-    const awal = parseFloat(document.getElementById('meterAwal').value) || 0;
-    const akhir = parseFloat(document.getElementById('meterAkhir').value) || 0;
-    const pakai = Math.max(0, akhir - awal);
-    const total = (pakai * tarifPerM3) + biayaBeban;
-
-    document.getElementById('tampilPemakaian').innerText = pakai + " m³";
-    document.getElementById('tampilTarif').innerText = "Rp " + tarifPerM3.toLocaleString('id-ID');
-    document.getElementById('tampilBeban').innerText = "Rp " + biayaBeban.toLocaleString('id-ID');
-    document.getElementById('tampilTotal').innerText = "Rp " + total.toLocaleString('id-ID');
-
-    return { pakai, total };
+  function updatePreviewIdMaster() {
+    const el = document.getElementById('masterIdOtomatis');
+    if (el) el.value = buatIdOtomatis(document.getElementById('masterWilayah').value);
   }
 
+  function simpanMasterPelanggan() {
+    if (!db) return alert("Server belum terhubung!");
+    const kodeWilayah = document.getElementById('masterWilayah').value;
+    const idPel = buatIdOtomatis(kodeWilayah);
+    const golongan = document.getElementById('masterTarif').value;
+    const namaPel = document.getElementById('masterNama').value.trim();
+    const alamat = document.getElementById('masterAlamat').value.trim();
+    const wa = document.getElementById('masterWa').value.trim();
+
+    if (!namaPel) return alert("Nama Pelanggan wajib diisi!");
+
+    db.ref('master_pelanggan').push({
+      idPel, kodeWilayah, golongan, namaPel, alamat, wa
+    }).then(() => {
+      document.getElementById('masterNama').value = "";
+      document.getElementById('masterAlamat').value = "";
+      document.getElementById('masterWa').value = "";
+      alert(`✅ Pelanggan ${namaPel} (${idPel}) berhasil ditambahkan!`);
+    });
+  }
+
+  function hapusMasterPelanggan(key) {
+    if (confirm("Hapus pelanggan ini dari daftar master?")) {
+      db.ref('master_pelanggan/' + key).remove();
+    }
+  }
+
+  function renderMasterPelanggan() {
+    const tbody = document.getElementById('tabelMasterPelanggan');
+    if (!tbody) return;
+    if (semuaPelanggan.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;">Belum ada data master pelanggan.</td></tr>`;
+      return;
+    }
+    const sorted = [...semuaPelanggan].sort((a, b) => (a.idPel || "").localeCompare(b.idPel || ""));
+    tbody.innerHTML = "";
+    sorted.forEach(p => {
+      const labelWil = dataWilayah[p.kodeWilayah] ? dataWilayah[p.kodeWilayah].label : p.kodeWilayah;
+      tbody.innerHTML += `
+        <tr>
+          <td><strong>${p.idPel}</strong></td>
+          <td><span class="badge-wilayah">${labelWil}</span></td>
+          <td><strong>${p.namaPel}</strong><br><small>${p.alamat || '-'}</small></td>
+          <td>${p.wa || '-'}</td>
+          <td><span class="badge-tarif">${labelGolongan[p.golongan] || 'Rumah Tangga 1'}</span></td>
+          <td><button class="btn-danger" onclick="hapusMasterPelanggan('${p.key}')">Hapus</button></td>
+        </tr>
+      `;
+    });
+  }
   function kirimData() {
     if (!db) return alert("Server belum terhubung!");
 
@@ -583,24 +995,22 @@
     const bulan = document.getElementById('bulanTagihan').value;
     const idPel = document.getElementById('idPelanggan').value.trim();
     const namaPel = document.getElementById('namaPelanggan').value.trim();
+    const wa = document.getElementById('waPelanggan').value.trim();
     const alamat = document.getElementById('alamatPelanggan').value.trim();
     const awal = parseFloat(document.getElementById('meterAwal').value) || 0;
     const akhir = parseFloat(document.getElementById('meterAkhir').value) || 0;
     const status = document.getElementById('statusBayar').value;
 
-    if (!idPel || !namaPel) {
-      alert("ID Pelanggan dan Nama Pelanggan wajib diisi!");
-      return;
-    }
-    if (akhir < awal) {
-      alert("Meter Akhir tidak boleh lebih kecil dari Meter Awal!");
-      return;
+    if (!namaPel) return alert("Nama Pelanggan wajib diisi!");
+    const { pakai, total, gol, namaGol } = hitungTagihan();
+    if (gol !== "FLAT" && akhir < awal) {
+      return alert("Meter Akhir tidak boleh lebih kecil dari Meter Awal!");
     }
 
-    const { pakai, total } = hitungTagihan();
     const waktu = new Date().toLocaleString('id-ID');
     const dataKirim = {
-      waktu, kodeWilayah, namaWilayah, bulan, petugas, idPel, namaPel, alamat, awal, akhir, pakai, total, status
+      waktu, kodeWilayah, namaWilayah, bulan, petugas, idPel, namaPel, wa, alamat,
+      golongan: gol, namaGolongan: namaGol, awal, akhir, pakai, total, status
     };
 
     const aksiSimpan = keySedangEdit
@@ -608,7 +1018,11 @@
       : db.ref('pencatatan_air').push(dataKirim);
 
     aksiSimpan.then(() => {
-      alert(keySedangEdit ? "✅ Perubahan data berhasil disimpan!" : `✅ Data ${namaWilayah} berhasil dikirim ke kantor!`);
+      // Jika pelanggan baru dan belum ada di master_pelanggan, daftarkan otomatis agar bulan depan siap pakai
+      if (!keySedangEdit && !semuaPelanggan.some(p => p.idPel === idPel)) {
+        db.ref('master_pelanggan').push({ idPel, kodeWilayah, golongan: gol, namaPel, alamat, wa });
+      }
+      alert(keySedangEdit ? "✅ Perubahan data berhasil disimpan!" : `✅ Data ${namaPel} (${idPel}) berhasil dikirim ke kantor!`);
       batalEdit();
     }).catch((err) => {
       alert("Gagal menyimpan: " + err.message);
@@ -624,11 +1038,13 @@
     document.getElementById('bulanTagihan').value = item.bulan;
     document.getElementById('idPelanggan').value = item.idPel;
     document.getElementById('namaPelanggan').value = item.namaPel;
+    document.getElementById('waPelanggan').value = item.wa || "";
     document.getElementById('alamatPelanggan').value = item.alamat || "";
+    document.getElementById('golonganTarif').value = item.golongan || "RT1";
     document.getElementById('meterAwal').value = item.awal;
     document.getElementById('meterAkhir').value = item.akhir;
     document.getElementById('statusBayar').value = item.status;
-    hitungTagihan();
+    ubahGolonganTarif();
 
     const btnKirim = document.getElementById('btnKirim');
     btnKirim.innerText = "💾 Simpan Perubahan Data";
@@ -639,12 +1055,16 @@
 
   function batalEdit() {
     keySedangEdit = null;
-    document.getElementById('idPelanggan').value = "";
+    const kodeWilayah = document.getElementById('pilihWilayah').value;
+    document.getElementById('pilihMasterPelanggan').value = "";
+    document.getElementById('idPelanggan').value = buatIdOtomatis(kodeWilayah);
     document.getElementById('namaPelanggan').value = "";
+    document.getElementById('waPelanggan').value = "";
     document.getElementById('alamatPelanggan').value = "";
+    document.getElementById('golonganTarif').value = "RT1";
     document.getElementById('meterAwal').value = "0";
     document.getElementById('meterAkhir').value = "0";
-    hitungTagihan();
+    ubahGolonganTarif();
 
     const btnKirim = document.getElementById('btnKirim');
     btnKirim.innerText = "📤 Kirim Data ke Kantor";
@@ -652,20 +1072,48 @@
     document.getElementById('btnBatalEdit').classList.add('hidden');
   }
 
+  function kirimWA(key) {
+    const item = semuaData.find(d => d.key === key);
+    if (!item) return;
+
+    let nomor = (item.wa || "").replace(/[^0-9]/g, "");
+    if (!nomor) {
+      nomor = prompt(`Nomor WhatsApp ${item.namaPel} belum diisi. Masukkan nomor WA (contoh: 08123456789):`);
+      if (!nomor) return;
+      nomor = nomor.replace(/[^0-9]/g, "");
+    }
+    if (nomor.startsWith("0")) nomor = "62" + nomor.slice(1);
+
+    const kodeItem = item.kodeWilayah || "Wilayah 1";
+    const labelWil = dataWilayah[kodeItem] ? dataWilayah[kodeItem].label : (item.namaWilayah || kodeItem);
+    const infoMeter = item.golongan === "FLAT"
+      ? `Tarif Flat / Paket Bulanan`
+      : `Meter: ${item.awal} s/d ${item.akhir} (${item.pakai} m³)`;
+
+    const teks = item.status === "Lunas"
+      ? `*BUKTI PEMBAYARAN AIR BERSIH (LUNAS)*%0ABUMDes Maju Jaya - Desa Cibeber%0A----------------------------%0AID: *${item.idPel}*%0ANama: *${item.namaPel}*%0AWilayah: ${labelWil}%0ABulan: *${item.bulan}*%0A${infoMeter}%0ATotal Dibayar: *Rp ${item.total.toLocaleString('id-ID')}*%0AStatus: *LUNAS* ✅%0A----------------------------%0ATerima kasih atas pembayarannya.`
+      : `*TAGIHAN AIR BERSIH BUMDES MAJU JAYA*%0ADesa Cibeber, Kec. Kiarapedes%0A----------------------------%0AYth. Bapak/Ibu *${item.namaPel}* (${item.idPel})%0AWilayah: ${labelWil}%0ABulan Tagihan: *${item.bulan}*%0A${infoMeter}%0ATotal Tagihan: *Rp ${item.total.toLocaleString('id-ID')}*%0AStatus: *BELUM LUNAS*%0A----------------------------%0AMohon segera melakukan pembayaran melalui petugas wilayah atau kantor BUMDes. Terima kasih.`;
+
+    window.open(`https://wa.me{nomor}?text=${teks}`, '_blank');
+  }
   function bukaKuitansi(key) {
     const item = semuaData.find(d => d.key === key);
     if (!item) return;
 
     const kodeItem = item.kodeWilayah || "Wilayah 1";
     const labelWil = dataWilayah[kodeItem] ? dataWilayah[kodeItem].label : (item.namaWilayah || kodeItem);
+    const namaGol = labelGolongan[item.golongan] || item.namaGolongan || "Rumah Tangga 1";
+    const barisMeter = item.golongan === "FLAT"
+      ? `<tr><td>Jenis Tarif</td><td>: <strong>${namaGol} (Tanpa Kubikasi)</strong></td></tr>`
+      : `<tr><td>Golongan Tarif</td><td>: ${namaGol}</td></tr>
+         <tr><td>Stand Meter</td><td>: ${item.awal} m³ s/d ${item.akhir} m³ (<strong>${item.pakai} m³</strong>)</td></tr>`;
 
     document.getElementById('isiKuitansi').innerHTML = `
       <tr><td style="width:38%;">No. Pelanggan / ID</td><td>: <strong>${item.idPel}</strong></td></tr>
       <tr><td>Nama Pelanggan</td><td>: <strong>${item.namaPel}</strong></td></tr>
       <tr><td>Alamat / Wilayah</td><td>: ${item.alamat || '-'} (${labelWil})</td></tr>
       <tr><td>Bulan Tagihan</td><td>: <strong>${item.bulan}</strong></td></tr>
-      <tr><td>Stand Meter</td><td>: ${item.awal} m³ s/d ${item.akhir} m³</td></tr>
-      <tr><td>Pemakaian Air</td><td>: <strong>${item.pakai} m³</strong></td></tr>
+      ${barisMeter}
       <tr><td>Waktu Bayar / Catat</td><td>: ${item.waktu}</td></tr>
     `;
     document.getElementById('kuitansiTotalBayar').innerText = "Rp " + item.total.toLocaleString('id-ID');
@@ -686,11 +1134,15 @@
     setTimeout(() => document.body.classList.remove('mode-kuitansi'), 500);
   }
 
-  function cetakLaporan() {
-    const bulan = document.getElementById('filterBulan').value || "Semua Bulan";
-    const selWil = document.getElementById('filterWilayah');
-    const teksWil = selWil.options[selWil.selectedIndex].text;
-    document.getElementById('printSubJudul').innerText = `Periode: ${bulan} | Wilayah: ${teksWil}`;
+  function cetakLaporan(jenis) {
+    if (jenis === 'tunggakan') {
+      document.getElementById('printSubJudul').innerText = `REKAP TUNGGAKAN PELANGGAN (SEMUA BULAN) • Dicetak: ${new Date().toLocaleDateString('id-ID')}`;
+    } else {
+      const bulan = document.getElementById('filterBulan').value || "Semua Bulan";
+      const selWil = document.getElementById('filterWilayah');
+      const teksWil = selWil.options[selWil.selectedIndex].text;
+      document.getElementById('printSubJudul').innerText = `Periode: ${bulan} | Wilayah: ${teksWil}`;
+    }
     document.body.classList.remove('mode-kuitansi');
     window.print();
   }
@@ -712,26 +1164,31 @@
     tbody.innerHTML = "";
     list.forEach(item => {
       const badgeClass = item.status === "Lunas" ? "badge-lunas" : "badge-belum";
+      const namaGol = labelGolongan[item.golongan] || "RT 1";
+      const infoMeter = item.golongan === "FLAT" ? `<span class="badge-tarif">Flat</span>` : `${item.awal} &rarr; ${item.akhir}`;
+      const infoPakai = item.golongan === "FLAT" ? `-` : `<strong>${item.pakai} m³</strong>`;
       const btnKuitansi = item.status === "Lunas"
         ? `<button type="button" class="btn-sm-kuitansi" onclick="bukaKuitansi('${item.key}')">🧾 Kuitansi</button>`
         : "";
+
       tbody.innerHTML += `
         <tr>
           <td><strong>${item.idPel}</strong> - ${item.namaPel}<br><small>${item.alamat || '-'}</small></td>
-          <td>${item.awal} &rarr; ${item.akhir}</td>
-          <td><strong>${item.pakai} m³</strong></td>
+          <td><small>${namaGol}</small><br>${infoMeter}</td>
+          <td>${infoPakai}</td>
           <td>Rp ${item.total.toLocaleString('id-ID')}</td>
           <td><span class="badge ${badgeClass}">${item.status}</span></td>
           <td>
             <button type="button" class="btn-sm-edit" onclick="mulaiEdit('${item.key}')">✏️ Edit</button>
+            <button type="button" class="btn-sm-wa" onclick="kirimWA('${item.key}')">💬 WA</button>
             ${btnKuitansi}
+
           </td>
         </tr>
       `;
     });
   }
   function renderTabel() {
-    renderRiwayatPetugas();
     const tbody = document.getElementById('tabelData');
     const filterBulan = document.getElementById('filterBulan').value;
     const filterWil = document.getElementById('filterWilayah').value;
@@ -744,7 +1201,7 @@
     ["Wilayah 1", "Wilayah 2", "Wilayah 3"].forEach(kode => {
       const listW = dataBulanIni.filter(d => (d.kodeWilayah || "Wilayah 1") === kode);
       const jmlPel = listW.length;
-      const jmlAir = listW.reduce((sum, d) => sum + d.pakai, 0);
+      const jmlAir = listW.reduce((sum, d) => sum + (d.golongan === "FLAT" ? 0 : d.pakai), 0);
       const jmlRp = listW.reduce((sum, d) => sum + d.total, 0);
       const jmlLunas = listW.filter(d => d.status === "Lunas").reduce((sum, d) => sum + d.total, 0);
 
@@ -773,12 +1230,15 @@
       tbody.innerHTML = `<tr><td colspan="9" style="text-align:center;">Belum ada data pada filter ini.</td></tr>`;
     } else {
       filtered.forEach(item => {
-        totAir += item.pakai;
+        if (item.golongan !== "FLAT") totAir += item.pakai;
         totUang += item.total;
         if (item.status === "Lunas") totLunas += item.total;
 
         const kodeItem = item.kodeWilayah || "Wilayah 1";
         const labelWil = dataWilayah[kodeItem] ? dataWilayah[kodeItem].label : (item.namaWilayah || kodeItem);
+        const namaGol = labelGolongan[item.golongan] || "RT 1";
+        const infoMeter = item.golongan === "FLAT" ? `<span class="badge-tarif">Tarif Flat</span>` : `${item.awal} &rarr; ${item.akhir}`;
+        const infoPakai = item.golongan === "FLAT" ? `-` : `<strong>${item.pakai} m³</strong>`;
         const badgeClass = item.status === "Lunas" ? "badge-lunas" : "badge-belum";
         const btnKuitansi = item.status === "Lunas"
           ? `<button type="button" class="btn-sm-kuitansi" onclick="bukaKuitansi('${item.key}')">🧾 Kuitansi</button> `
@@ -790,8 +1250,8 @@
             <td><span class="badge-wilayah">${labelWil}</span><br><small>Petugas: ${item.petugas}</small></td>
             <td>${item.bulan}</td>
             <td><strong>${item.idPel}</strong> - ${item.namaPel}<br><small>${item.alamat || '-'}</small></td>
-            <td>${item.awal} &rarr; ${item.akhir}</td>
-            <td><strong>${item.pakai} m³</strong></td>
+            <td><small>${namaGol}</small><br>${infoMeter}</td>
+            <td>${infoPakai}</td>
             <td>Rp ${item.total.toLocaleString('id-ID')}</td>
             <td>
               <span class="badge ${badgeClass}" style="cursor:pointer;" onclick="ubahStatus('${item.key}', '${item.status}')" title="Klik untuk ubah status">
@@ -799,6 +1259,7 @@
               </span>
             </td>
             <td class="col-aksi">
+              <button type="button" class="btn-sm-wa" onclick="kirimWA('${item.key}')">💬 WA</button>
               ${btnKuitansi}
               <button type="button" class="btn-danger" onclick="hapusData('${item.key}')">Hapus</button>
             </td>
@@ -811,6 +1272,93 @@
     document.getElementById('totAir').innerText = totAir + " m³";
     document.getElementById('totUang').innerText = "Rp " + totUang.toLocaleString('id-ID');
     document.getElementById('totLunas').innerText = "Rp " + totLunas.toLocaleString('id-ID');
+  }
+
+  function renderTunggakan() {
+    const tbody = document.getElementById('tabelTunggakan');
+    if (!tbody) return;
+
+    const listTunggak = semuaData.filter(d => d.status !== "Lunas");
+    let totPiutang = 0;
+
+    if (listTunggak.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;">🎉 Tidak ada pelanggan yang menunggak.</td></tr>`;
+    } else {
+      tbody.innerHTML = "";
+      listTunggak.forEach(item => {
+        totPiutang += item.total;
+        const kodeItem = item.kodeWilayah || "Wilayah 1";
+        const labelWil = dataWilayah[kodeItem] ? dataWilayah[kodeItem].label : (item.namaWilayah || kodeItem);
+        const infoPakai = item.golongan === "FLAT" ? "Tarif Flat" : `${item.pakai} m³`;
+
+        tbody.innerHTML += `
+          <tr>
+            <td><strong>${item.bulan}</strong></td>
+            <td><span class="badge-wilayah">${labelWil}</span></td>
+            <td><strong>${item.idPel}</strong> - ${item.namaPel}<br><small>${item.alamat || '-'}</small></td>
+            <td>${infoPakai}</td>
+            <td style="color:#991b1b;"><strong>Rp ${item.total.toLocaleString('id-ID')}</strong></td>
+            <td class="col-aksi">
+              <button type="button" class="btn-sm-wa" onclick="kirimWA('${item.key}')">💬 Tagih WA</button>
+              <button type="button" class="btn-sm-kuitansi" onclick="ubahStatus('${item.key}', '${item.status}')">✅ Lunasi</button>
+            </td>
+          </tr>
+        `;
+      });
+    }
+
+    document.getElementById('totItemTunggakan').innerText = listTunggak.length;
+    document.getElementById('totRpTunggakan').innerText = "Rp " + totPiutang.toLocaleString('id-ID');
+  }
+
+  function simpanBiaya() {
+    if (!db) return alert("Server belum terhubung!");
+    const tgl = document.getElementById('tglBiaya').value;
+    const ket = document.getElementById('ketBiaya').value.trim();
+    const nom = parseInt(document.getElementById('nomBiaya').value) || 0;
+
+    if (!tgl || !ket || nom <= 0) return alert("Tanggal, Keterangan, dan Nominal biaya wajib diisi!");
+
+    db.ref('biaya_air').push({ tgl, ket, nom }).then(() => {
+      document.getElementById('ketBiaya').value = "";
+      document.getElementById('nomBiaya').value = "";
+      alert("✅ Pengeluaran operasional berhasil dicatat!");
+    });
+  }
+
+  function hapusBiaya(key) {
+    if (confirm("Hapus catatan biaya operasional ini?")) {
+      db.ref('biaya_air/' + key).remove();
+    }
+  }
+
+  function renderKas() {
+    const tbody = document.getElementById('tabelBiaya');
+    if (!tbody) return;
+
+    const totalMasuk = semuaData.filter(d => d.status === "Lunas").reduce((sum, d) => sum + d.total, 0);
+    const totalKeluar = semuaBiaya.reduce((sum, b) => sum + (parseInt(b.nom) || 0), 0);
+    const saldoBersih = totalMasuk - totalKeluar;
+
+    document.getElementById('kasMasuk').innerText = "Rp " + totalMasuk.toLocaleString('id-ID');
+    document.getElementById('kasKeluar').innerText = "Rp " + totalKeluar.toLocaleString('id-ID');
+    document.getElementById('kasSaldo').innerText = "Rp " + saldoBersih.toLocaleString('id-ID');
+
+    if (semuaBiaya.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="4" style="text-align:center;">Belum ada pengeluaran operasional tercatat.</td></tr>`;
+    } else {
+      tbody.innerHTML = "";
+      semuaBiaya.forEach(b => {
+        tbody.innerHTML += `
+          <tr>
+            <td>${b.tgl}</td>
+            <td>${b.ket}</td>
+            <td style="color:#991b1b;"><strong>Rp ${(parseInt(b.nom) || 0).toLocaleString('id-ID')}</strong></td>
+            <td><button class="btn-danger" onclick="hapusBiaya('${b.key}')">Hapus</button></td>
+          </tr>
+        `;
+      });
+    }
   }
 
   function ubahStatus(key, statusSekarang) {
@@ -828,16 +1376,17 @@
 
   function exportCSV() {
     if (semuaData.length === 0) return alert("Belum ada data untuk diunduh.");
-    let csv = "Waktu,Wilayah,Petugas,Bulan,ID Pelanggan,Nama Pelanggan,Alamat,Meter Awal,Meter Akhir,Pemakaian (m3),Total Tagihan,Status\n";
+    let csv = "Waktu,Wilayah,Petugas,Bulan,ID Pelanggan,Nama Pelanggan,Alamat,No WA,Golongan Tarif,Meter Awal,Meter Akhir,Pemakaian (m3),Total Tagihan,Status\n";
     semuaData.forEach(d => {
       const wil = d.namaWilayah || d.kodeWilayah || "Wilayah 1";
-      csv += `"${d.waktu}","${wil}","${d.petugas}","${d.bulan}","${d.idPel}","${d.namaPel}","${d.alamat || ''}",${d.awal},${d.akhir},${d.pakai},${d.total},"${d.status}"\n`;
+      const gol = labelGolongan[d.golongan] || "Rumah Tangga 1";
+      csv += `"${d.waktu}","${wil}","${d.petugas}","${d.bulan}","${d.idPel}","${d.namaPel}","${d.alamat || ''}","${d.wa || ''}","${gol}",${d.awal},${d.akhir},${d.pakai},${d.total},"${d.status}"\n`;
     });
 
     const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
     const link = document.createElement("a");
     link.href = URL.createObjectURL(blob);
-    link.download = `Laporan_Air_3Wilayah_BUMDes_${new Date().toISOString().slice(0,10)}.csv`;
+    link.download = `Laporan_Air_BUMDes_MajuJaya_${new Date().toISOString().slice(0,10)}.csv`;
     link.click();
   }
 </script>
