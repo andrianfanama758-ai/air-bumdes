@@ -32,7 +32,6 @@
     button.btn-sm-kuitansi { padding: 4px 7px; background: #16a34a; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 0.74rem; font-weight: bold; margin: 2px 0; }
     button.btn-sm-wa { padding: 4px 7px; background: #22c55e; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 0.74rem; font-weight: bold; margin: 2px 0; }
     button.btn-danger { padding: 4px 7px; background: #dc2626; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 0.74rem; margin: 2px 0; }
-
     .summary-box { background: #e0f2fe; padding: 12px; border-radius: 6px; margin-bottom: 14px; border-left: 4px solid #0284c7; }
     .summary-box p { margin: 4px 0; font-size: 0.9rem; }
     .kas-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-bottom: 15px; }
@@ -43,6 +42,18 @@
     .wilayah-card { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px; font-size: 0.84rem; }
     .wilayah-card h4 { margin: 0 0 6px 0; color: #0284c7; font-size: 0.9rem; }
     .wilayah-card p { margin: 3px 0; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.82rem; }
+    th, td { border: 1px solid #cbd5e1; padding: 7px 8px; text-align: left; }
+    th { background: #f8fafc; color: #334155; }
+    .table-responsive { overflow-x: auto; }
+    .badge { padding: 3px 8px; border-radius: 12px; font-size: 0.74rem; font-weight: bold; display: inline-block; }
+    .badge-lunas { background: #dcfce7; color: #166534; }
+    .badge-belum { background: #fee2e2; color: #991b1b; }
+    .badge-wilayah { background: #e0e7ff; color: #3730a3; padding: 2px 6px; border-radius: 5px; font-size: 0.73rem; font-weight: bold; }
+    .badge-tarif { background: #fef3c7; color: #92400e; padding: 2px 6px; border-radius: 5px; font-size: 0.72rem; font-weight: bold; }
+    .status-conn { font-size: 0.78rem; padding: 4px 10px; border-radius: 12px; display: inline-block; margin-top: 6px; font-weight: bold; }
+    .online { background: #dcfce7; color: #166534; }
+    .offline { background: #fee2e2; color: #991b1b; }
     .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.65); display: flex; align-items: center; justify-content: center; z-index: 999; padding: 15px; overflow-y: auto; }
     .modal-box { background: white; padding: 22px; border-radius: 10px; max-width: 380px; width: 100%; box-shadow: 0 10px 25px rgba(0,0,0,0.25); text-align: center; }
     .modal-box.kuitansi-box { max-width: 480px; text-align: left; border: 2px solid #0f172a; }
@@ -86,7 +97,7 @@
   <button class="tab-btn" id="btn-pelanggan" onclick="pilihTab('pelanggan')">🔒 Master Pelanggan</button>
   <button class="tab-btn" id="btn-tunggakan" onclick="pilihTab('tunggakan')">🔒 Tunggakan</button>
   <button class="tab-btn" id="btn-kas" onclick="pilihTab('kas')">🔒 Kas & Biaya</button>
-  <button class="tab-btn" id="btn-tarif" onclick="pilihTab('tarif')">🔒 Tarif & Sandi</button>
+  <button class="tab-btn" id="btn-tarif" onclick="pilihTab('tarif')">🔒 Wilayah, Tarif & Sandi</button>
 </div>
 <!-- MODAL LOGIN KANTOR -->
 <div id="modalLogin" class="modal-overlay hidden">
@@ -131,119 +142,136 @@
     </div>
   </div>
 </div>
+
 <div class="container">
-  <!-- TAB 1: FORM INPUT PETUGAS -->
+  <!-- TAB 1: FORM INPUT PETUGAS (DENGAN LOGIN PER WILAYAH) -->
   <div id="tab-petugas" class="card">
-    <h3 style="margin-top:0;">Catat Meteran & Tagihan Pelanggan</h3>
     
-    <div class="row">
+    <!-- KOTAK LOGIN PETUGAS -->
+    <div id="boxLoginPetugas" style="max-width:420px; margin:10px auto; padding:16px; background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px;">
+      <h3 style="margin-top:0; color:#0284c7; text-align:center;">👷 Login Petugas Lapangan</h3>
+      <p style="font-size:0.84rem; color:#64748b; text-align:center; margin-top:-6px;">Pilih wilayah tugas lalu masukkan Username & Password dari kantor.</p>
+      
       <div class="form-group">
         <label>Pilih Wilayah Tugas</label>
-        <select id="pilihWilayah" onchange="updatePetugasOtomatis()">
+        <select id="loginWilayahPetugas">
           <option value="Wilayah 1">Wilayah 1</option>
           <option value="Wilayah 2">Wilayah 2</option>
           <option value="Wilayah 3">Wilayah 3</option>
         </select>
       </div>
       <div class="form-group">
-        <label>Petugas Wilayah</label>
-        <input type="text" id="namaPetugas" readonly>
+        <label>Username Petugas</label>
+        <input type="text" id="loginUserPetugas" placeholder="Masukkan username...">
       </div>
+      <div class="form-group">
+        <label>Password Petugas</label>
+        <input type="password" id="loginPassPetugas" placeholder="Masukkan password..." onkeydown="if(event.key==='Enter') loginPetugas()">
+      </div>
+      <button class="btn-primary" onclick="loginPetugas()">🔓 Masuk ke Wilayah Tugas</button>
     </div>
 
-    <div class="form-group" style="background:#f8fafc; padding:10px; border-radius:6px; border:1px dashed #0284c7;">
-      <label style="color:#0284c7;">🔍 Pilih Pelanggan Terdaftar (Isi Otomatis Nama, Tarif & Meter Awal)</label>
-      <select id="pilihMasterPelanggan" onchange="isiDariMaster()">
-        <option value="">-- Pelanggan Baru (ID Otomatis) --</option>
-      </select>
-    </div>
+    <!-- AREA KERJA PETUGAS (TERKUNCI PADA WILAYAHNYA) -->
+    <div id="areaKerjaPetugas" class="hidden">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; background:#e0f2fe; padding:10px 12px; border-radius:8px; margin-bottom:14px; border-left:4px solid #0284c7;">
+        <div>
+          <span style="font-size:0.8rem; color:#0369a1; font-weight:bold;">WILAYAH TUGAS AKTIF:</span><br>
+          <strong id="bannerWilayahAktif" style="font-size:1.05rem; color:#0f172a;">Wilayah 1</strong> • Petugas: <strong id="bannerNamaPetugas">Petugas 1</strong>
+        </div>
+        <button class="btn-warning" onclick="logoutPetugas()">🚪 Keluar / Ganti Wilayah</button>
+      </div>
 
-    <div class="row">
-      <div class="form-group">
-        <label>Bulan Tagihan</label>
-        <input type="month" id="bulanTagihan" onchange="renderRiwayatPetugas()">
-      </div>
-      <div class="form-group">
-        <label>ID Pelanggan (Otomatis Urutan Wilayah)</label>
-        <input type="text" id="idPelanggan" readonly>
-      </div>
-    </div>
-
-    <div class="row">
-      <div class="form-group">
-        <label>Nama Pelanggan</label>
-        <input type="text" id="namaPelanggan" placeholder="Nama Kepala Keluarga">
-      </div>
-      <div class="form-group">
-        <label>No. WhatsApp (Opsional)</label>
-        <input type="tel" id="waPelanggan" placeholder="Contoh: 08123456789">
-      </div>
-    </div>
-    <div class="row">
-      <div class="form-group">
-        <label>Alamat / RT-RW</label>
-        <input type="text" id="alamatPelanggan" placeholder="Contoh: RT 01 / RW 02">
-      </div>
-      <div class="form-group">
-        <label>Golongan Tarif (Klik Pilih Tarif)</label>
-        <select id="golonganTarif" onchange="ubahGolonganTarif()">
-          <option value="RT1">Rumah Tangga 1 (RT 1)</option>
-          <option value="RT2">Rumah Tangga 2 (RT 2)</option>
-          <option value="RT3">Rumah Tangga 3 (RT 3)</option>
-          <option value="NIAGA">Tarif Niaga</option>
-          <option value="FLAT">Tarif Flat / Rata Bulanan (Tanpa Kubikasi)</option>
+      <div class="form-group" style="background:#f8fafc; padding:10px; border-radius:6px; border:1px dashed #0284c7;">
+        <label style="color:#0284c7;">🔍 Pilih Pelanggan Wilayah Ini (Isi Otomatis Nama, Tarif & Meter Awal)</label>
+        <select id="pilihMasterPelanggan" onchange="isiDariMaster()">
+          <option value="">-- Pelanggan Baru (ID Otomatis) --</option>
         </select>
       </div>
-    </div>
+      <div class="row">
+        <div class="form-group">
+          <label>Bulan Tagihan</label>
+          <input type="month" id="bulanTagihan" onchange="renderRiwayatPetugas()">
+        </div>
+        <div class="form-group">
+          <label>ID Pelanggan (Otomatis Urutan Wilayah)</label>
+          <input type="text" id="idPelanggan" readonly>
+        </div>
+      </div>
 
-    <div class="row" id="blokMeteran">
-      <div class="form-group">
-        <label>Meter Awal (m³)</label>
-        <input type="number" id="meterAwal" value="0" oninput="hitungTagihan()">
+      <div class="row">
+        <div class="form-group">
+          <label>Nama Pelanggan</label>
+          <input type="text" id="namaPelanggan" placeholder="Nama Kepala Keluarga">
+        </div>
+        <div class="form-group">
+          <label>No. WhatsApp (Opsional)</label>
+          <input type="tel" id="waPelanggan" placeholder="Contoh: 08123456789">
+        </div>
+      </div>
+      <div class="row">
+        <div class="form-group">
+          <label>Alamat / RT-RW</label>
+          <input type="text" id="alamatPelanggan" placeholder="Contoh: RT 01 / RW 005">
+        </div>
+        <div class="form-group">
+          <label>Golongan Tarif (Klik Pilih Tarif)</label>
+          <select id="golonganTarif" onchange="ubahGolonganTarif()">
+            <option value="RT1">Rumah Tangga 1 (RT 1)</option>
+            <option value="RT2">Rumah Tangga 2 (RT 2)</option>
+            <option value="RT3">Rumah Tangga 3 (RT 3)</option>
+            <option value="NIAGA">Tarif Niaga</option>
+            <option value="FLAT">Tarif Flat / Rata Bulanan (Tanpa Kubikasi)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row" id="blokMeteran">
+        <div class="form-group">
+          <label>Meter Awal (m³)</label>
+          <input type="number" id="meterAwal" value="0" oninput="hitungTagihan()">
+        </div>
+        <div class="form-group">
+          <label>Meter Akhir (m³)</label>
+          <input type="number" id="meterAkhir" value="0" oninput="hitungTagihan()">
+        </div>
+      </div>
+
+      <div class="summary-box">
+        <p id="barisPemakaian">Pemakaian Air: <strong id="tampilPemakaian">0 m³</strong></p>
+        <p id="barisRincianTarif">Golongan: <strong id="tampilGolongan">Rumah Tangga 1</strong> • Tarif: <strong id="tampilTarif">Rp 2.000</strong>/m³ + Beban: <strong id="tampilBeban">Rp 5.000</strong></p>
+        <p style="font-size:1.1rem; color:#0369a1;">Total Tagihan: <strong id="tampilTotal">Rp 5.000</strong></p>
       </div>
       <div class="form-group">
-        <label>Meter Akhir (m³)</label>
-        <input type="number" id="meterAkhir" value="0" oninput="hitungTagihan()">
+        <label>Status Pembayaran</label>
+        <select id="statusBayar">
+          <option value="Belum Lunas">Belum Lunas (Bayar di Kantor/Nanti)</option>
+          <option value="Lunas">Lunas (Dibayar Tunai ke Petugas)</option>
+        </select>
       </div>
-    </div>
 
-    <div class="summary-box">
-      <p id="barisPemakaian">Pemakaian Air: <strong id="tampilPemakaian">0 m³</strong></p>
-      <p id="barisRincianTarif">Golongan: <strong id="tampilGolongan">Rumah Tangga 1</strong> • Tarif: <strong id="tampilTarif">Rp 2.000</strong>/m³ + Beban: <strong id="tampilBeban">Rp 5.000</strong></p>
-      <p style="font-size:1.1rem; color:#0369a1;">Total Tagihan: <strong id="tampilTotal">Rp 5.000</strong></p>
-    </div>
+      <button class="btn-primary" id="btnKirim" onclick="kirimData()">📤 Kirim Data ke Kantor</button>
+      <button class="btn-warning hidden" id="btnBatalEdit" style="width:100%; margin-top:8px;" onclick="batalEdit()">❌ Batal Edit</button>
 
-    <div class="form-group">
-      <label>Status Pembayaran</label>
-      <select id="statusBayar">
-        <option value="Belum Lunas">Belum Lunas (Bayar di Kantor/Nanti)</option>
-        <option value="Lunas">Lunas (Dibayar Tunai ke Petugas)</option>
-      </select>
-    </div>
-
-    <button class="btn-primary" id="btnKirim" onclick="kirimData()">📤 Kirim Data ke Kantor</button>
-    <button class="btn-warning hidden" id="btnBatalEdit" style="width:100%; margin-top:8px;" onclick="batalEdit()">❌ Batal Edit</button>
-
-    <hr style="margin:24px 0; border:0; border-top:1px solid #cbd5e1;">
-    <h3 style="margin-top:0;">📋 Riwayat Entri (<span id="judulRiwayat">Wilayah 1</span>)</h3>
-    <p style="font-size:0.83rem; color:#64748b; margin-top:-8px;">Klik <b>Edit</b> untuk koreksi, <b>WA</b> untuk kirim tagihan/struk, atau <b>Kuitansi</b> jika Lunas.</p>
-
-    <div class="table-responsive">
-      <table>
-        <thead>
-          <tr>
-            <th>ID & Nama</th>
-            <th>Tarif & Meter</th>
-            <th>Pakai</th>
-            <th>Tagihan</th>
-            <th>Status</th>
-            <th>Aksi</th>
-          </tr>
-        </thead>
-        <tbody id="tabelRiwayatPetugas">
-          <tr><td colspan="6" style="text-align:center;">Belum ada data tercatat bulan ini.</td></tr>
-        </tbody>
-      </table>
+      <hr style="margin:24px 0; border:0; border-top:1px solid #cbd5e1;">
+      <h3 style="margin-top:0;">📋 Riwayat Entri (<span id="judulRiwayat">Wilayah 1</span>)</h3>
+      <p style="font-size:0.83rem; color:#64748b; margin-top:-8px;">Hanya menampilkan entrian pelanggan di wilayah tugas Anda. Klik <b>Edit</b>, <b>WA</b>, atau <b>Kuitansi</b>.</p>
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>ID & Nama</th>
+              <th>Tarif & Meter</th>
+              <th>Pakai</th>
+              <th>Tagihan</th>
+              <th>Status</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="tabelRiwayatPetugas">
+            <tr><td colspan="6" style="text-align:center;">Belum ada data tercatat bulan ini.</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
   </div>
   <!-- TAB 2: DASHBOARD KANTOR -->
@@ -351,7 +379,7 @@
       </div>
       <div class="form-group">
         <label>Alamat / RT-RW</label>
-        <input type="text" id="masterAlamat" placeholder="Contoh: RT 01 / RW 02">
+        <input type="text" id="masterAlamat" placeholder="Contoh: RT 01 / RW 005">
       </div>
       <div class="form-group">
         <label>No. WhatsApp</label>
@@ -464,41 +492,76 @@
       </table>
     </div>
   </div>
-  <!-- TAB 6: PENGATURAN WILAYAH, 5 TARIF & PASSWORD -->
+  <!-- TAB 6: PENGATURAN WILAYAH, AKUN PETUGAS, 5 TARIF & PASSWORD -->
   <div id="tab-tarif" class="card hidden">
     <div style="display:flex; justify-content:space-between; align-items:center;">
-      <h3 style="margin-top:0;">🗺️ Pengaturan 3 Wilayah & Petugas</h3>
+      <h3 style="margin-top:0;">🗺️ Pengaturan Wilayah & Akun Login Petugas</h3>
       <button class="btn-warning" onclick="kunciKantor()">🔒 Kunci</button>
     </div>
+    <p style="font-size:0.84rem; color:#64748b;">Ubah nama wilayah (misal: <b>RW.005</b>), nama petugas, serta <b>Username & Password</b> login masing-masing petugas.</p>
 
-    <div class="row">
-      <div class="form-group">
-        <label>Nama Wilayah 1</label>
-        <input type="text" id="namaW1" value="Wilayah 1">
-      </div>
-      <div class="form-group">
-        <label>Petugas Wilayah 1</label>
-        <input type="text" id="petugasW1" value="Petugas 1">
+    <div style="background:#f8fafc; padding:12px; border-radius:8px; border:1px solid #cbd5e1; margin-bottom:12px;">
+      <strong style="color:#0284c7;">📍 Slot Wilayah 1</strong>
+      <div class="row" style="margin-top:8px;">
+        <div class="form-group">
+          <label>Nama Wilayah 1 (Misal: RW.005)</label>
+          <input type="text" id="namaW1" value="RW.005">
+        </div>
+        <div class="form-group">
+          <label>Nama Petugas 1</label>
+          <input type="text" id="petugasW1" value="Petugas 1">
+        </div>
+        <div class="form-group">
+          <label>Username Login 1</label>
+          <input type="text" id="userW1" value="petugas1">
+        </div>
+        <div class="form-group">
+          <label>Password Login 1</label>
+          <input type="text" id="passW1" value="1234">
+        </div>
       </div>
     </div>
-    <div class="row">
-      <div class="form-group">
-        <label>Nama Wilayah 2</label>
-        <input type="text" id="namaW2" value="Wilayah 2">
-      </div>
-      <div class="form-group">
-        <label>Petugas Wilayah 2</label>
-        <input type="text" id="petugasW2" value="Petugas 2">
+    <div style="background:#f8fafc; padding:12px; border-radius:8px; border:1px solid #cbd5e1; margin-bottom:12px;">
+      <strong style="color:#0284c7;">📍 Slot Wilayah 2</strong>
+      <div class="row" style="margin-top:8px;">
+        <div class="form-group">
+          <label>Nama Wilayah 2</label>
+          <input type="text" id="namaW2" value="Wilayah 2">
+        </div>
+        <div class="form-group">
+          <label>Nama Petugas 2</label>
+          <input type="text" id="petugasW2" value="Petugas 2">
+        </div>
+        <div class="form-group">
+          <label>Username Login 2</label>
+          <input type="text" id="userW2" value="petugas2">
+        </div>
+        <div class="form-group">
+          <label>Password Login 2</label>
+          <input type="text" id="passW2" value="1234">
+        </div>
       </div>
     </div>
-    <div class="row">
-      <div class="form-group">
-        <label>Nama Wilayah 3</label>
-        <input type="text" id="namaW3" value="Wilayah 3">
-      </div>
-      <div class="form-group">
-        <label>Petugas Wilayah 3</label>
-        <input type="text" id="petugasW3" value="Petugas 3">
+
+    <div style="background:#f8fafc; padding:12px; border-radius:8px; border:1px solid #cbd5e1; margin-bottom:12px;">
+      <strong style="color:#0284c7;">📍 Slot Wilayah 3</strong>
+      <div class="row" style="margin-top:8px;">
+        <div class="form-group">
+          <label>Nama Wilayah 3</label>
+          <input type="text" id="namaW3" value="Wilayah 3">
+        </div>
+        <div class="form-group">
+          <label>Nama Petugas 3</label>
+          <input type="text" id="petugasW3" value="Petugas 3">
+        </div>
+        <div class="form-group">
+          <label>Username Login 3</label>
+          <input type="text" id="userW3" value="petugas3">
+        </div>
+        <div class="form-group">
+          <label>Password Login 3</label>
+          <input type="text" id="passW3" value="1234">
+        </div>
       </div>
     </div>
     <hr style="margin:20px 0; border:0; border-top:1px solid #cbd5e1;">
@@ -534,7 +597,7 @@
       </div>
     </div>
 
-    <button class="btn-primary" onclick="simpanPengaturanServer()">💾 Simpan Wilayah & Semua Tarif</button>
+    <button class="btn-primary" onclick="simpanPengaturanServer()">💾 Simpan Wilayah, Akun Petugas & Tarif</button>
 
     <hr style="margin:24px 0; border:0; border-top:1px solid #cbd5e1;">
     <h3 style="margin-top:0;">🔑 Ganti Password Akses Kantor</h3>
@@ -560,6 +623,7 @@
   let passwordKantor = "admin123";
   let kantorTerbuka = false;
   let tabTujuan = "";
+  let wilayahLoginAktif = null;
 
   let cfgTarif = {
     RT1: 2000,
@@ -579,9 +643,9 @@
   };
 
   let dataWilayah = {
-    "Wilayah 1": { label: "Wilayah 1", petugas: "Petugas 1" },
-    "Wilayah 2": { label: "Wilayah 2", petugas: "Petugas 2" },
-    "Wilayah 3": { label: "Wilayah 3", petugas: "Petugas 3" }
+    "Wilayah 1": { label: "RW.005", petugas: "Petugas 1", user: "petugas1", pass: "1234" },
+    "Wilayah 2": { label: "Wilayah 2", petugas: "Petugas 2", user: "petugas2", pass: "1234" },
+    "Wilayah 3": { label: "Wilayah 3", petugas: "Petugas 3", user: "petugas3", pass: "1234" }
   };
   const now = new Date();
   const bulanIni = now.toISOString().slice(0, 7);
@@ -590,11 +654,13 @@
   document.getElementById('tglBiaya').value = now.toISOString().slice(0, 10);
 
   window.onload = function() {
-    const savedWilayah = localStorage.getItem('bumdes_wilayah_aktif');
-    if (savedWilayah && dataWilayah[savedWilayah]) {
-      document.getElementById('pilihWilayah').value = savedWilayah;
-    }
     terapkanLabelWilayah();
+
+    const savedLogin = localStorage.getItem('bumdes_petugas_login');
+    if (savedLogin && dataWilayah[savedLogin]) {
+      wilayahLoginAktif = savedLogin;
+      tampilkanAreaKerjaPetugas();
+    }
 
     try {
       firebase.initializeApp({ databaseURL: FIREBASE_DATABASE_URL });
@@ -610,7 +676,8 @@
           statusEl.className = "status-conn offline";
         }
       });
-      // Sinkronisasi pengaturan wilayah, 5 tarif & password dari server
+
+      // Sinkronisasi pengaturan wilayah, akun petugas, 5 tarif & password dari server
       db.ref('pengaturan_air').on('value', (snap) => {
         if (snap.exists()) {
           const cfg = snap.val();
@@ -623,13 +690,30 @@
           if (cfg.password) passwordKantor = cfg.password;
 
           if (cfg.wilayah) {
-            dataWilayah = cfg.wilayah;
+            ["Wilayah 1", "Wilayah 2", "Wilayah 3"].forEach((k, idx) => {
+              if (cfg.wilayah[k]) {
+                dataWilayah[k] = {
+                  label: cfg.wilayah[k].label || k,
+                  petugas: cfg.wilayah[k].petugas || ("Petugas " + (idx + 1)),
+                  user: cfg.wilayah[k].user || ("petugas" + (idx + 1)),
+                  pass: cfg.wilayah[k].pass || "1234"
+                };
+              }
+            });
             document.getElementById('namaW1').value = dataWilayah["Wilayah 1"].label;
             document.getElementById('petugasW1').value = dataWilayah["Wilayah 1"].petugas;
+            document.getElementById('userW1').value = dataWilayah["Wilayah 1"].user;
+            document.getElementById('passW1').value = dataWilayah["Wilayah 1"].pass;
+
             document.getElementById('namaW2').value = dataWilayah["Wilayah 2"].label;
             document.getElementById('petugasW2').value = dataWilayah["Wilayah 2"].petugas;
+            document.getElementById('userW2').value = dataWilayah["Wilayah 2"].user;
+            document.getElementById('passW2').value = dataWilayah["Wilayah 2"].pass;
+
             document.getElementById('namaW3').value = dataWilayah["Wilayah 3"].label;
             document.getElementById('petugasW3').value = dataWilayah["Wilayah 3"].petugas;
+            document.getElementById('userW3').value = dataWilayah["Wilayah 3"].user;
+            document.getElementById('passW3').value = dataWilayah["Wilayah 3"].pass;
           }
 
           document.getElementById('setTarifRT1').value = cfgTarif.RT1;
@@ -639,6 +723,7 @@
           document.getElementById('setTarifFlat').value = cfgTarif.FLAT;
           document.getElementById('setBeban').value = cfgTarif.beban;
           terapkanLabelWilayah();
+          if (wilayahLoginAktif) tampilkanAreaKerjaPetugas();
           hitungTagihan();
           renderSemua();
         }
@@ -679,8 +764,8 @@
   function renderSemua() {
     updateDropdownMaster();
     updatePreviewIdMaster();
-    if (!keySedangEdit && !document.getElementById('pilihMasterPelanggan').value) {
-      document.getElementById('idPelanggan').value = buatIdOtomatis(document.getElementById('pilihWilayah').value);
+    if (wilayahLoginAktif && !keySedangEdit && !document.getElementById('pilihMasterPelanggan').value) {
+      document.getElementById('idPelanggan').value = buatIdOtomatis(wilayahLoginAktif);
     }
     renderRiwayatPetugas();
     renderTabel();
@@ -712,12 +797,12 @@
   }
 
   function terapkanLabelWilayah() {
-    const selInput = document.getElementById('pilihWilayah');
-    const valInput = selInput.value;
-    selInput.options[0].text = dataWilayah["Wilayah 1"].label;
-    selInput.options[1].text = dataWilayah["Wilayah 2"].label;
-    selInput.options[2].text = dataWilayah["Wilayah 3"].label;
-    selInput.value = valInput;
+    const selLogin = document.getElementById('loginWilayahPetugas');
+    const valLogin = selLogin.value;
+    selLogin.options[0].text = dataWilayah["Wilayah 1"].label;
+    selLogin.options[1].text = dataWilayah["Wilayah 2"].label;
+    selLogin.options[2].text = dataWilayah["Wilayah 3"].label;
+    selLogin.value = valLogin;
 
     const selFilter = document.getElementById('filterWilayah');
     const valFilter = selFilter.value;
@@ -732,16 +817,43 @@
     selMaster.options[1].text = dataWilayah["Wilayah 2"].label;
     selMaster.options[2].text = dataWilayah["Wilayah 3"].label;
     selMaster.value = valMaster;
-
-    updatePetugasOtomatis();
   }
-  function updatePetugasOtomatis() {
-    const kodeWilayah = document.getElementById('pilihWilayah').value;
-    localStorage.setItem('bumdes_wilayah_aktif', kodeWilayah);
-    document.getElementById('namaPetugas').value = dataWilayah[kodeWilayah].petugas;
+  function loginPetugas() {
+    const kodeWilayah = document.getElementById('loginWilayahPetugas').value;
+    const userInput = document.getElementById('loginUserPetugas').value.trim();
+    const passInput = document.getElementById('loginPassPetugas').value.trim();
+
+    const akun = dataWilayah[kodeWilayah];
+    if (userInput === akun.user && passInput === akun.pass) {
+      wilayahLoginAktif = kodeWilayah;
+      localStorage.setItem('bumdes_petugas_login', kodeWilayah);
+      document.getElementById('loginUserPetugas').value = "";
+      document.getElementById('loginPassPetugas').value = "";
+      tampilkanAreaKerjaPetugas();
+    } else {
+      alert("❌ Username atau Password untuk " + akun.label + " salah!");
+    }
+  }
+
+  function logoutPetugas() {
+    if (confirm("Keluar dari wilayah tugas ini?")) {
+      wilayahLoginAktif = null;
+      localStorage.removeItem('bumdes_petugas_login');
+      batalEdit();
+      document.getElementById('areaKerjaPetugas').classList.add('hidden');
+      document.getElementById('boxLoginPetugas').classList.remove('hidden');
+    }
+  }
+
+  function tampilkanAreaKerjaPetugas() {
+    if (!wilayahLoginAktif) return;
+    const info = dataWilayah[wilayahLoginAktif];
+    document.getElementById('boxLoginPetugas').classList.add('hidden');
+    document.getElementById('areaKerjaPetugas').classList.remove('hidden');
+    document.getElementById('bannerWilayahAktif').innerText = info.label;
+    document.getElementById('bannerNamaPetugas').innerText = info.petugas;
     if (!keySedangEdit) {
-      document.getElementById('pilihMasterPelanggan').value = "";
-      document.getElementById('idPelanggan').value = buatIdOtomatis(kodeWilayah);
+      document.getElementById('idPelanggan').value = buatIdOtomatis(wilayahLoginAktif);
     }
     updateDropdownMaster();
     renderRiwayatPetugas();
@@ -749,12 +861,11 @@
 
   function updateDropdownMaster() {
     const sel = document.getElementById('pilihMasterPelanggan');
-    if (!sel) return;
-    const kodeWilayah = document.getElementById('pilihWilayah').value;
+    if (!sel || !wilayahLoginAktif) return;
     const valLama = sel.value;
 
-    sel.innerHTML = `<option value="">-- Pelanggan Baru (ID Otomatis: ${buatIdOtomatis(kodeWilayah)}) --</option>`;
-    const listWil = semuaPelanggan.filter(p => (p.kodeWilayah || "Wilayah 1") === kodeWilayah);
+    sel.innerHTML = `<option value="">-- Pelanggan Baru (ID Otomatis: ${buatIdOtomatis(wilayahLoginAktif)}) --</option>`;
+    const listWil = semuaPelanggan.filter(p => (p.kodeWilayah || "Wilayah 1") === wilayahLoginAktif);
     listWil.sort((a, b) => (a.idPel || "").localeCompare(b.idPel || ""));
 
     listWil.forEach(p => {
@@ -764,11 +875,11 @@
   }
 
   function isiDariMaster() {
+    if (!wilayahLoginAktif) return;
     const keyMaster = document.getElementById('pilihMasterPelanggan').value;
-    const kodeWilayah = document.getElementById('pilihWilayah').value;
 
     if (!keyMaster) {
-      document.getElementById('idPelanggan').value = buatIdOtomatis(kodeWilayah);
+      document.getElementById('idPelanggan').value = buatIdOtomatis(wilayahLoginAktif);
       document.getElementById('namaPelanggan').value = "";
       document.getElementById('waPelanggan').value = "";
       document.getElementById('alamatPelanggan').value = "";
@@ -788,7 +899,6 @@
     document.getElementById('alamatPelanggan').value = p.alamat || "";
     document.getElementById('golonganTarif').value = p.golongan || "RT1";
 
-    // Cari meter akhir terakhir milik pelanggan ini untuk diisi otomatis ke meter awal
     const riwayatPel = semuaData.find(d => d.idPel === p.idPel);
     const meterTerakhir = riwayatPel ? (parseFloat(riwayatPel.akhir) || 0) : 0;
     document.getElementById('meterAwal').value = meterTerakhir;
@@ -796,17 +906,13 @@
 
     ubahGolonganTarif();
   }
+
   function ubahGolonganTarif() {
     const gol = document.getElementById('golonganTarif').value;
     const blokMeter = document.getElementById('blokMeteran');
-    if (gol === "FLAT") {
-      blokMeter.style.opacity = "0.55";
-    } else {
-      blokMeter.style.opacity = "1";
-    }
+    blokMeter.style.opacity = (gol === "FLAT") ? "0.55" : "1";
     hitungTagihan();
   }
-
   function hitungTagihan() {
     const gol = document.getElementById('golonganTarif').value;
     const namaGol = labelGolongan[gol] || "Rumah Tangga 1";
@@ -857,7 +963,7 @@
       document.getElementById('btn-pelanggan').innerText = "👥 Master Pelanggan";
       document.getElementById('btn-tunggakan').innerText = "⚠️ Tunggakan";
       document.getElementById('btn-kas').innerText = "💸 Kas & Biaya";
-      document.getElementById('btn-tarif').innerText = "⚙️ Tarif & Sandi";
+      document.getElementById('btn-tarif').innerText = "⚙️ Wilayah, Tarif & Sandi";
       tutupModal();
       tampilkanTab(tabTujuan);
       renderSemua();
@@ -874,7 +980,7 @@
     document.getElementById('btn-pelanggan').innerText = "🔒 Master Pelanggan";
     document.getElementById('btn-tunggakan').innerText = "🔒 Tunggakan";
     document.getElementById('btn-kas').innerText = "🔒 Kas & Biaya";
-    document.getElementById('btn-tarif').innerText = "🔒 Tarif & Sandi";
+    document.getElementById('btn-tarif').innerText = "🔒 Wilayah, Tarif & Sandi";
     tampilkanTab('petugas');
   }
 
@@ -890,16 +996,22 @@
     if (!db) return alert("Server belum terhubung!");
     const wilayahBaru = {
       "Wilayah 1": {
-        label: document.getElementById('namaW1').value.trim() || "Wilayah 1",
-        petugas: document.getElementById('petugasW1').value.trim() || "Petugas 1"
+        label: document.getElementById('namaW1').value.trim() || "RW.005",
+        petugas: document.getElementById('petugasW1').value.trim() || "Petugas 1",
+        user: document.getElementById('userW1').value.trim() || "petugas1",
+        pass: document.getElementById('passW1').value.trim() || "1234"
       },
       "Wilayah 2": {
         label: document.getElementById('namaW2').value.trim() || "Wilayah 2",
-        petugas: document.getElementById('petugasW2').value.trim() || "Petugas 2"
+        petugas: document.getElementById('petugasW2').value.trim() || "Petugas 2",
+        user: document.getElementById('userW2').value.trim() || "petugas2",
+        pass: document.getElementById('passW2').value.trim() || "1234"
       },
       "Wilayah 3": {
         label: document.getElementById('namaW3').value.trim() || "Wilayah 3",
-        petugas: document.getElementById('petugasW3').value.trim() || "Petugas 3"
+        petugas: document.getElementById('petugasW3').value.trim() || "Petugas 3",
+        user: document.getElementById('userW3').value.trim() || "petugas3",
+        pass: document.getElementById('passW3').value.trim() || "1234"
       }
     };
 
@@ -912,7 +1024,7 @@
       beban: parseInt(document.getElementById('setBeban').value) || 0,
       wilayah: wilayahBaru
     }).then(() => {
-      alert("✅ Pengaturan 3 wilayah & 5 golongan tarif berhasil disimpan!");
+      alert("✅ Pengaturan wilayah, akun login petugas & tarif berhasil disimpan!");
     });
   }
 
@@ -988,10 +1100,11 @@
   }
   function kirimData() {
     if (!db) return alert("Server belum terhubung!");
+    if (!wilayahLoginAktif) return alert("Silakan login wilayah petugas terlebih dahulu!");
 
-    const kodeWilayah = document.getElementById('pilihWilayah').value;
+    const kodeWilayah = wilayahLoginAktif;
     const namaWilayah = dataWilayah[kodeWilayah].label;
-    const petugas = document.getElementById('namaPetugas').value.trim();
+    const petugas = dataWilayah[kodeWilayah].petugas;
     const bulan = document.getElementById('bulanTagihan').value;
     const idPel = document.getElementById('idPelanggan').value.trim();
     const namaPel = document.getElementById('namaPelanggan').value.trim();
@@ -1018,7 +1131,6 @@
       : db.ref('pencatatan_air').push(dataKirim);
 
     aksiSimpan.then(() => {
-      // Jika pelanggan baru dan belum ada di master_pelanggan, daftarkan otomatis agar bulan depan siap pakai
       if (!keySedangEdit && !semuaPelanggan.some(p => p.idPel === idPel)) {
         db.ref('master_pelanggan').push({ idPel, kodeWilayah, golongan: gol, namaPel, alamat, wa });
       }
@@ -1033,8 +1145,6 @@
     if (!item) return;
 
     keySedangEdit = key;
-    document.getElementById('pilihWilayah').value = item.kodeWilayah || "Wilayah 1";
-    updatePetugasOtomatis();
     document.getElementById('bulanTagihan').value = item.bulan;
     document.getElementById('idPelanggan').value = item.idPel;
     document.getElementById('namaPelanggan').value = item.namaPel;
@@ -1055,9 +1165,10 @@
 
   function batalEdit() {
     keySedangEdit = null;
-    const kodeWilayah = document.getElementById('pilihWilayah').value;
     document.getElementById('pilihMasterPelanggan').value = "";
-    document.getElementById('idPelanggan').value = buatIdOtomatis(kodeWilayah);
+    if (wilayahLoginAktif) {
+      document.getElementById('idPelanggan').value = buatIdOtomatis(wilayahLoginAktif);
+    }
     document.getElementById('namaPelanggan').value = "";
     document.getElementById('waPelanggan').value = "";
     document.getElementById('alamatPelanggan').value = "";
@@ -1094,7 +1205,8 @@
       ? `*BUKTI PEMBAYARAN AIR BERSIH (LUNAS)*%0ABUMDes Maju Jaya - Desa Cibeber%0A----------------------------%0AID: *${item.idPel}*%0ANama: *${item.namaPel}*%0AWilayah: ${labelWil}%0ABulan: *${item.bulan}*%0A${infoMeter}%0ATotal Dibayar: *Rp ${item.total.toLocaleString('id-ID')}*%0AStatus: *LUNAS* ✅%0A----------------------------%0ATerima kasih atas pembayarannya.`
       : `*TAGIHAN AIR BERSIH BUMDES MAJU JAYA*%0ADesa Cibeber, Kec. Kiarapedes%0A----------------------------%0AYth. Bapak/Ibu *${item.namaPel}* (${item.idPel})%0AWilayah: ${labelWil}%0ABulan Tagihan: *${item.bulan}*%0A${infoMeter}%0ATotal Tagihan: *Rp ${item.total.toLocaleString('id-ID')}*%0AStatus: *BELUM LUNAS*%0A----------------------------%0AMohon segera melakukan pembayaran melalui petugas wilayah atau kantor BUMDes. Terima kasih.`;
 
-    window.open(`https://wa.me{nomor}?text=${teks}`, '_blank');
+    const urlWA = "https://" + "wa.me/" + nomor + "?text=" + teks;
+    window.open(urlWA, '_blank');
   }
   function bukaKuitansi(key) {
     const item = semuaData.find(d => d.key === key);
@@ -1149,15 +1261,15 @@
 
   function renderRiwayatPetugas() {
     const tbody = document.getElementById('tabelRiwayatPetugas');
-    if (!tbody) return;
+    if (!tbody || !wilayahLoginAktif) return;
 
-    const kodeWilayah = document.getElementById('pilihWilayah').value;
+    const kodeWilayah = wilayahLoginAktif;
     const bulanAktif = document.getElementById('bulanTagihan').value;
     document.getElementById('judulRiwayat').innerText = dataWilayah[kodeWilayah].label;
 
     const list = semuaData.filter(d => (d.kodeWilayah || "Wilayah 1") === kodeWilayah && d.bulan === bulanAktif);
     if (list.length === 0) {
-      tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;">Belum ada data tercatat di wilayah ini pada bulan tersebut.</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;">Belum ada data tercatat di ${dataWilayah[kodeWilayah].label} pada bulan tersebut.</td></tr>`;
       return;
     }
 
@@ -1182,7 +1294,6 @@
             <button type="button" class="btn-sm-edit" onclick="mulaiEdit('${item.key}')">✏️ Edit</button>
             <button type="button" class="btn-sm-wa" onclick="kirimWA('${item.key}')">💬 WA</button>
             ${btnKuitansi}
-
           </td>
         </tr>
       `;
