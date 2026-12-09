@@ -1183,7 +1183,7 @@
     document.getElementById('btnBatalEdit').classList.add('hidden');
   }
 
-  function kirimWA(key) {
+    function kirimWA(key) {
     const item = semuaData.find(d => d.key === key);
     if (!item) return;
 
@@ -1205,9 +1205,11 @@
       ? `*BUKTI PEMBAYARAN AIR BERSIH (LUNAS)*%0ABUMDes Maju Jaya - Desa Cibeber%0A----------------------------%0AID: *${item.idPel}*%0ANama: *${item.namaPel}*%0AWilayah: ${labelWil}%0ABulan: *${item.bulan}*%0A${infoMeter}%0ATotal Dibayar: *Rp ${item.total.toLocaleString('id-ID')}*%0AStatus: *LUNAS* ✅%0A----------------------------%0ATerima kasih atas pembayarannya.`
       : `*TAGIHAN AIR BERSIH BUMDES MAJU JAYA*%0ADesa Cibeber, Kec. Kiarapedes%0A----------------------------%0AYth. Bapak/Ibu *${item.namaPel}* (${item.idPel})%0AWilayah: ${labelWil}%0ABulan Tagihan: *${item.bulan}*%0A${infoMeter}%0ATotal Tagihan: *Rp ${item.total.toLocaleString('id-ID')}*%0AStatus: *BELUM LUNAS*%0A----------------------------%0AMohon segera melakukan pembayaran melalui petugas wilayah atau kantor BUMDes. Terima kasih.`;
 
-    const urlWA = "https://" + "wa.me/" + nomor + "?text=" + teks;
-    window.open(urlWA, '_blank');
+    // Langsung memanggil aplikasi WhatsApp resmi yang terinstal di HP Android
+    const linkLangsungApp = "whatsapp://send?phone=" + nomor + "&text=" + teks;
+    window.location.href = linkLangsungApp;
   }
+  
   function bukaKuitansi(key) {
     const item = semuaData.find(d => d.key === key);
     if (!item) return;
