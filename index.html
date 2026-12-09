@@ -774,26 +774,30 @@
     renderKas();
   }
 
-  function buatIdOtomatis(kodeWilayah) {
+    function buatIdOtomatis(kodeWilayah) {
     const prefix = kodeWilayah === "Wilayah 1" ? "W1-" : (kodeWilayah === "Wilayah 2" ? "W2-" : "W3-");
-    let maxUrut = 0;
+    const terpakai = new Set();
 
     semuaPelanggan.forEach(p => {
       if (p.idPel && p.idPel.startsWith(prefix)) {
         const num = parseInt(p.idPel.replace(prefix, "")) || 0;
-        if (num > maxUrut) maxUrut = num;
+        if (num > 0) terpakai.add(num);
       }
     });
 
     semuaData.forEach(d => {
       if (d.idPel && d.idPel.startsWith(prefix)) {
         const num = parseInt(d.idPel.replace(prefix, "")) || 0;
-        if (num > maxUrut) maxUrut = num;
+        if (num > 0) terpakai.add(num);
       }
     });
 
-    const urutBerikutnya = String(maxUrut + 1).padStart(3, '0');
-    return prefix + urutBerikutnya;
+    let urutKosong = 1;
+    while (terpakai.has(urutKosong)) {
+      urutKosong++;
+    }
+
+    return prefix + String(urutKosong).padStart(3, '0');
   }
 
   function terapkanLabelWilayah() {
